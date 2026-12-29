@@ -1,9 +1,11 @@
-﻿import IDELayout from "../../components/ide/IDELayout";
+import { generatePageMetadata } from "@/lib/metadata";
+import IDELayout from "../../components/ide/IDELayout";
 
-export const metadata = {
-  title: "Projects | Kanish Kumar - Full Stack Developer",
-  description: "Explore my portfolio of web applications, mobile apps, and custom websites built with React, Next.js, and more.",
-};
+export const metadata = generatePageMetadata({
+  title: "Projects",
+  description: "Web applications, mobile apps, AI products and custom websites built by Kanish Kumar with Next.js, React, React Native and more.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return <IDELayout initialTab="projects" />;

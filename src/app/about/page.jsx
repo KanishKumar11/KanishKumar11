@@ -1,9 +1,11 @@
+import { generatePageMetadata } from "@/lib/metadata";
 import IDELayout from "../../components/ide/IDELayout";
 
-export const metadata = {
-  title: "About | Kanish Kumar - Full Stack Developer",
-  description: "Learn about Kanish Kumar - Full Stack Developer with 2+ years of experience in React, Next.js, and mobile app development.",
-};
+export const metadata = generatePageMetadata({
+  title: "About",
+  description: "Kanish Kumar is a full-stack developer and the founder of Zlaark, building web apps, mobile apps and AI products with React, Next.js and React Native.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return <IDELayout initialTab="about" />;

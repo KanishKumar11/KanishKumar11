@@ -2,7 +2,9 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { Search, ExternalLink, Github, Star, CheckCircle, Download, LayoutGrid, List, Sparkles, Box, Terminal, X, Code, Cpu, Globe } from "lucide-react";
+import Link from "next/link";
 import { projects } from "../../../data/projects";
+import { generateSlug } from "../../../lib/metadata";
 
 const CATEGORIES = [
   { id: "all", label: "All Systems" },
@@ -127,11 +129,7 @@ const HolographicCard = ({ project, index, onInstall }) => {
 
           <div className="mb-4">
             <h3 className="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">{project.title}</h3>
-            <p className="text-xs text-[#666] font-mono flex items-center gap-2">
-              <span className="text-blue-400">v{(Math.random() * 2 + 1).toFixed(1)}.0</span>
-              <span>•</span>
-              <span>{(Math.random() * 10 + 1).toFixed(1)}k installs</span>
-            </p>
+            <p className="text-xs text-blue-400 font-mono">{project.type}</p>
           </div>
 
           <p className="text-xs text-[#999] leading-relaxed line-clamp-3 mb-4 flex-1 font-sans">
@@ -148,14 +146,23 @@ const HolographicCard = ({ project, index, onInstall }) => {
           </div>
 
           {/* Cyber Action Button */}
-          <button
-            onClick={() => onInstall(project)}
-            className="mt-auto w-full group/btn relative overflow-hidden bg-[#222] hover:bg-blue-600 border border-[#333] hover:border-blue-500/50 text-white text-xs font-bold py-2.5 rounded transition-all duration-300 active:scale-95"
-          >
-            <span className="relative z-10 flex items-center justify-center gap-2">
-              <Download size={14} /> INSTALL MODULE
-            </span>
-          </button>
+          {project.link ? (
+            <button
+              onClick={() => onInstall(project)}
+              className="mt-auto w-full group/btn relative overflow-hidden bg-[#222] hover:bg-blue-600 border border-[#333] hover:border-blue-500/50 text-white text-xs font-bold py-2.5 rounded transition-all duration-300 active:scale-95"
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                <Download size={14} /> INSTALL MODULE
+              </span>
+            </button>
+          ) : (
+            <Link
+              href={`/projects/${generateSlug(project.title)}`}
+              className="mt-auto w-full flex items-center justify-center bg-[#222] hover:bg-blue-600 border border-[#333] hover:border-blue-500/50 text-white text-xs font-bold py-2.5 rounded transition-all duration-300 active:scale-95"
+            >
+              VIEW DETAILS
+            </Link>
+          )}
         </div>
 
       </motion.div>
@@ -183,7 +190,7 @@ export default function Projects() {
 
   const handleInstallationComplete = () => {
     if (installingProject) {
-      window.open(installingProject.link || installingProject.linkStore || '#', '_blank');
+      window.open(installingProject.link, '_blank');
       setInstallingProject(null);
     }
   };

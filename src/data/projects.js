@@ -4,7 +4,7 @@ export const projects = [
     id: 100,
     title: "Zlaark Digital Agency",
     summary:
-      "Award-winning digital agency landing page crafted with premium aesthetics. Features immersive dark theme, smooth Framer Motion animations, and a luxury-focused design that showcases web development, mobile apps, and e-commerce services. Strategy • Design • Motion.",
+      "Digital agency landing page crafted with premium aesthetics. Features immersive dark theme, smooth Framer Motion animations, and a luxury-focused design that showcases web development, mobile apps, and e-commerce services. Strategy • Design • Motion.",
     link: "https://zlaark.com",
     type: "Featured Project",
     img: "/images/projects/zlaark-agency.png",
@@ -18,7 +18,7 @@ export const projects = [
     title: "Gessure",
     summary:
       "India's homegrown professional networking alternative. A revolutionary platform built with React Native and Next.js, providing seamless networking experiences for professionals across India. Developed at Zlaark agency.",
-    link: "https://zlaark.com/work/GESSURE",
+    link: "https://gessure.in",
     type: "Featured Project",
     img: "/images/projects/gessure.png",
     github: "",
@@ -30,8 +30,8 @@ export const projects = [
     id: 102,
     title: "Assure QAI",
     summary:
-      "Intelligent quality assurance platform for automated testing. Built with Next.js, Python, and AWS, this enterprise-grade solution autonomously generates test cases, detects anomalies, and provides predictive insights to prevent bugs before deployment. Developed at Zlaark agency.",
-    link: "https://zlaark.com/work/ASSURE%20QAI",
+      "AI-powered quality assurance platform for call centers. Built with Next.js, Python, and AWS, it audits customer calls automatically, scores their quality, flags fatal errors, and surfaces training insights for agents. Developed at Zlaark agency.",
+    link: "https://assureqai.com",
     type: "Featured Project",
     img: "/images/projects/assureqai.png",
     github: "",
@@ -43,22 +43,20 @@ export const projects = [
     id: 1,
     title: "UnextDoor - AI Language Tutor",
     summary:
-      "UnextDoor is an innovative AI-powered real-time language tutoring platform that combines mobile app development with advanced AI integration. The iOS app (live on App Store) provides personalized language learning experiences using cutting-edge AI technology, while the WordPress landing page showcases the product professionally. This project demonstrates full-stack capabilities including mobile development with Expo/React Native, AI integration, and WordPress development.",
-    link: "https://unextdoor.co/",
-    appStoreLink: "https://apps.apple.com/us/app/unextdoor/id6747754809?platform=iphone",
+      "UnextDoor is an innovative AI-powered real-time language tutoring platform that combines mobile app development with advanced AI integration. The mobile app provided personalized language learning experiences using cutting-edge AI technology, with a WordPress landing page to present the product. The service is no longer running. This project demonstrates full-stack capabilities including mobile development with Expo/React Native, AI integration, and WordPress development.",
+    link: "",
     type: "Featured Project",
     img: "/images/projects/unextdoor.png",
     github: "",
     category: "mobile-apps",
     technologies: ["React Native", "Expo", "AI Integration", "WordPress"],
-    isLiveApp: true,
   },
   {
     id: 2,
     title: "Zlaark Testimonials Platform",
     summary:
       "Zlaark Testimonials is a comprehensive SaaS platform that empowers freelancers and businesses to effortlessly collect, organize, and showcase authentic customer testimonials. Built with modern web technologies, it features customized testimonial boards, social sharing capabilities, and analytics dashboard. This platform demonstrates full-stack SaaS development skills with user authentication, data management, and scalable architecture.",
-    link: "https://zlaark.com",
+    link: "",
     type: "Featured Project",
     img: "/images/projects/zlaark.png",
     github: "",
@@ -70,7 +68,7 @@ export const projects = [
     title: "Zlaark Expense Manager App",
     summary:
       "Zlaark is an advanced expense management SaaS application built using Next.js and React. Leveraging ShadCN UI, the interface is clean, modern, and intuitive. Zod ensures robust form validation, providing a seamless user experience. The integration of React Query enables efficient data fetching, caching, and synchronization, ensuring the app remains responsive and reliable. Features include real-time expense tracking, analytics dashboard, and financial insights.",
-    link: "https://zlaark.kanishkumar.in/",
+    link: "" /* zlaark.kanishkumar.in has no valid HTTPS certificate */,
     type: "Featured Project",
     img: "/images/projects/project-8.png",
     github: "https://github.com/KanishKumar11/Zlaark-Expense-Manager/",
@@ -82,7 +80,7 @@ export const projects = [
     title: "Hypeworx Digital Agency",
     summary:
       "A custom-coded website for Hypeworx, a digital marketing agency. Built with modern web technologies, the site features a dynamic design, smooth animations, and responsive layouts. The project showcases advanced frontend development skills with custom animations, performance optimization, and mobile-first design approach.",
-    link: "https://hypeworx.in/",
+    link: "",
     type: "Featured Project",
     img: "/images/projects/hypeworx.png",
     github: "",
@@ -94,8 +92,7 @@ export const projects = [
     title: "Dual-Front E-commerce Platform",
     summary:
       "This project showcases the integration of cutting-edge technologies to deliver a robust, scalable, and aesthetically pleasing e-commerce solution. Features both customer-facing store and comprehensive admin dashboard. Built with ReactJS, NextJS, Tailwind CSS, and Shadcn components. The backend leverages Prisma with MySQL for efficient data management. Demonstrates full-stack e-commerce development with dual frontend architecture.",
-    linkAdmin: "https://ecommerce-admin-kanishkumar11.vercel.app/",
-    linkStore: "https://ecommerce-store-kanishkumar11.vercel.app/",
+    link: "https://ecommerce-store-kanishkumar11.vercel.app/",
     type: "Featured Project",
     img: "/images/projects/project-7.webp",
     githubAdmin: "https://github.com/KanishKumar11/ecommerce-admin",
@@ -122,7 +119,7 @@ export const projects = [
     title: "MyBezu AI Platform",
     summary:
       "Landing page for Bezu AI, a Real-Time Video Chats App with Lifelike AI Characters. The custom-coded landing page effectively communicates the innovative AI technology and user experience, featuring modern design elements and clear value propositions for this cutting-edge AI platform.",
-    link: "https://www.mybezu.com/",
+    link: "",
     type: "Landing Page",
     img: "/images/projects/mybezu.png",
     github: "",
@@ -169,7 +166,7 @@ export const projects = [
     title: "Tax By Akaram Consultancy",
     summary:
       "A custom-coded website for Tax By Akaram, a professional tax consultancy firm. The site includes comprehensive service listings, client testimonials, and a professional design built to establish trust and credibility with potential clients. Features contact forms and service inquiry functionality.",
-    link: "https://taxbyakaram.netlify.app/",
+    link: "",
     type: "Landing Page",
     img: "/images/projects/taxbyakram.png",
     github: "",
@@ -183,7 +180,7 @@ export const projects = [
     title: "Shivmani Creations E-commerce",
     summary:
       "A comprehensive WordPress e-commerce website for Shivmani Creations, featuring full online store functionality with product catalog, shopping cart, payment integration, and order management. Built with WooCommerce, the site includes custom design elements, responsive layout, and optimized user experience for both desktop and mobile shoppers.",
-    link: "https://shivmanicreations.com/",
+    link: "" /* shivmanicreations.com: restore once its expired HTTPS certificate is renewed */,
     type: "WordPress E-commerce",
     img: "/images/projects/shivmanicreations.png",
     github: "",
@@ -219,7 +216,7 @@ export const projects = [
     title: "Shivai Telerad - Medical Services",
     summary:
       "A specialized WordPress website for Shivai Telerad, providing teleradiology and medical imaging services. Features professional medical design, service portfolios, and secure contact systems. Built with healthcare compliance considerations and optimized for medical professionals.",
-    link: "https://shivaitelerad.com/",
+    link: "" /* shivaitelerad.com: restore once its expired HTTPS certificate is renewed */,
     type: "WordPress Landing Page",
     img: "/images/projects/shivaitelerad.png",
     github: "",
@@ -266,7 +263,7 @@ export const projects = [
     title: "Gupta's Tutorial Education Platform",
     summary:
       "A WordPress landing page for Gupta's Tutorial, an educational platform offering various courses. The site features comprehensive course listings, student testimonials, instructor profiles, and a responsive design optimized to serve both students and educators effectively.",
-    link: "https://guptastutorial.com/",
+    link: "",
     type: "WordPress Project",
     img: "/images/projects/guptatutorials.png",
     github: "",
@@ -315,7 +312,7 @@ export const projects = [
     title: "EduWeb E-learning Platform",
     summary:
       "EduWeb is a dynamic E-learning Landing Page crafted with Next.js, React, and Tailwind CSS. This project showcases proficiency in modern frontend development, featuring interactive user interfaces, seamless navigation, and responsive design. The platform provides an engaging user experience for learners with intuitive navigation and visually appealing layouts.",
-    link: "https://kanish-e-learn.netlify.app/",
+    link: "",
     type: "Landing Page",
     img: "/images/projects/project-6.webp",
     github: "https://github.com/KanishKumar11/e-learn",

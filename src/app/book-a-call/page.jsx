@@ -1,7 +1,14 @@
+import { generatePageMetadata } from "@/lib/metadata";
 import React from "react";
 import AnimatedText from "@/components/AnimatedText";
 import Layout from "@/components/Layout";
 import CalInlineWidget from "@/components/CalendlyInlineWidget";
+
+export const metadata = generatePageMetadata({
+  title: "Book a Call",
+  description: "Schedule a 30-minute call with Kanish Kumar to discuss your web, mobile or AI product.",
+  path: "/book-a-call",
+});
 
 const BookACall = () => {
   return (

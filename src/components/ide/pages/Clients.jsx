@@ -10,13 +10,13 @@ import {
 // --- Data ---
 const albums = [
   { id: 1, name: "Gessure", artist: "Social Platform", cover: "/images/brands/gessure.png", color: "from-blue-600 to-blue-900" },
-  { id: 2, name: "AssureQai", artist: "AI Automation", cover: "/images/brands/assureqai.png", color: "from-purple-600 to-purple-900" },
+  { id: 2, name: "AssureQai", artist: "AI Automation", cover: "/images/brands/AssureQai.png", color: "from-purple-600 to-purple-900" },
   { id: 3, name: "Dhawada", artist: "Luxury Jewelry", cover: "/images/brands/dhawada.png", color: "from-yellow-600 to-yellow-900" },
   { id: 4, name: "Mending Mind", artist: "Healthcare", cover: "/images/brands/mending.png", color: "from-green-600 to-green-900" },
   { id: 5, name: "Skoal", artist: "BPO Services", cover: "/images/brands/skoal.png", color: "from-red-600 to-red-900" },
   { id: 6, name: "Unextdoor", artist: "EdTech AI", cover: "/images/brands/unextdoor.png", color: "from-pink-600 to-pink-900" },
   { id: 7, name: "Lincify", artist: "Digital Agency", cover: "/images/brands/lincify.png", color: "from-indigo-600 to-indigo-900" },
-  { id: 8, name: "ShivAi", artist: "TeleMedicine", cover: "/images/brands/shivaitelerad.png", color: "from-cyan-600 to-cyan-900" },
+  { id: 8, name: "ShivAi", artist: "TeleMedicine", cover: "/images/brands/Shivaitelerad.png", color: "from-cyan-600 to-cyan-900" },
 ];
 
 const tracks = [
@@ -44,7 +44,7 @@ const tracks = [
     artist: "Shiv Pratap Singh",
     album: "Talent Acquisition",
     duration: "3:45",
-    cover: "/images/brands/sourcingscreen.png",
+    cover: "/images/brands/sourcingscreen.svg",
     quote: "Really appreciate the amazing work Kanish has done in developing and enhancing our websites and platforms using React.js, Next.js, and WordPress. Your problem-solving skills, quick delivery, and attention to detail have been outstanding."
   },
   {
@@ -203,7 +203,7 @@ export default function Clients() {
                 </div>
                 <div>
                   <p className="text-white text-sm font-medium">Liked Work</p>
-                  <p className="text-[#b3b3b3] text-xs">Pinned • 52 songs</p>
+                  <p className="text-[#b3b3b3] text-xs">Pinned • {tracks.length} testimonials</p>
                 </div>
               </div>
             </div>

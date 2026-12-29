@@ -5,7 +5,6 @@ import { generateSlug } from './metadata';
 export const enhancedProjects = projects.map(project => ({
   ...project,
   slug: generateSlug(project.title),
-  dateCreated: getProjectDate(project.id),
   seoTitle: generateSEOTitle(project),
   seoDescription: generateSEODescription(project),
   tags: generateTags(project),
@@ -15,66 +14,44 @@ export const enhancedProjects = projects.map(project => ({
 export const unextdoorMobileApp = {
   id: 'unextdoor-mobile',
   title: "UnextDoor - AI Language Learning Mobile App",
-  summary: "Revolutionary AI-powered language learning mobile app built with React Native and Expo. Features real-time AI tutoring, personalized learning paths, and seamless cross-platform experience. Live on iOS App Store with Android version coming soon. Demonstrates advanced mobile development skills with AI integration and modern UX design.",
-  link: "https://apps.apple.com/us/app/unextdoor/id6747754809?platform=iphone",
-  appStoreLink: "https://apps.apple.com/us/app/unextdoor/id6747754809?platform=iphone",
+  summary: "AI-powered language learning mobile app built with React Native and Expo. Featured real-time AI tutoring and personalized learning paths on iOS and Android. The service is no longer running. Demonstrates advanced mobile development skills with AI integration and modern UX design.",
+  link: "",
   type: "Mobile App",
   img: "/images/projects/unextdoor.png",
   github: "",
   category: "mobile-apps",
   technologies: ["React Native", "Expo", "OpenAI API", "AI Integration", "iOS", "Android"],
-  isLiveApp: true,
   slug: "unextdoor-ai-language-mobile-app",
-  dateCreated: "2024-01-15",
   seoTitle: "UnextDoor AI Language Learning App - React Native Development",
-  seoDescription: "Case study of UnextDoor, an AI-powered language learning mobile app built with React Native and Expo. Features OpenAI integration, cross-platform compatibility, and live App Store deployment.",
+  seoDescription: "Case study of UnextDoor, an AI-powered language learning mobile app built with React Native and Expo. Covers OpenAI integration and cross-platform delivery on iOS and Android.",
   tags: ["React Native", "AI Integration", "Mobile Development", "Language Learning", "OpenAI"],
   challenge: "Creating an intuitive mobile language learning experience with real-time AI tutoring capabilities while ensuring smooth performance across iOS and Android platforms.",
   solution: "Developed using React Native and Expo for cross-platform compatibility, integrated OpenAI API for intelligent tutoring, and implemented optimized state management for seamless user experience.",
-  results: "Successfully launched on iOS App Store with positive user feedback, demonstrating scalable AI integration in mobile applications."
+  results: "Launched on iOS and Android. The service is no longer running."
 };
 
 export const unextdoorWordPress = {
   id: 'unextdoor-wordpress',
   title: "UnextDoor Landing Page - WordPress Marketing Site",
   summary: "Professional WordPress landing page for UnextDoor AI language learning app. Features conversion-optimized design, responsive layouts, and integrated marketing tools. Showcases WordPress development expertise with custom themes, performance optimization, and SEO best practices for app marketing websites.",
-  link: "https://unextdoor.co/",
+  link: "",
   type: "WordPress Site",
   img: "/images/projects/unextdoor.png",
   github: "",
   category: "wordpress-sites",
   technologies: ["WordPress", "Custom Theme", "Responsive Design", "SEO Optimization", "Performance"],
   slug: "unextdoor-wordpress-landing-page",
-  dateCreated: "2024-01-20",
   seoTitle: "UnextDoor WordPress Landing Page - App Marketing Website",
   seoDescription: "Professional WordPress landing page development for UnextDoor AI app. Features custom theme design, conversion optimization, and performance tuning for effective app marketing.",
   tags: ["WordPress", "Landing Page", "App Marketing", "Custom Theme", "Conversion Optimization"],
   challenge: "Creating a high-converting landing page that effectively communicates the app's value proposition while maintaining fast loading speeds and mobile responsiveness.",
-  solution: "Built custom WordPress theme with optimized code structure, implemented conversion-focused design elements, and integrated performance optimization techniques.",
-  results: "Achieved excellent page speed scores and conversion rates, effectively supporting the mobile app's marketing and user acquisition efforts."
+  solution: "Built custom WordPress theme with optimized code structure, implemented conversion-focused design elements, and integrated performance optimization techniques."
 };
 
 // Add the dual entries to the enhanced projects
 enhancedProjects.push(unextdoorMobileApp, unextdoorWordPress);
 
 // Utility functions
-function getProjectDate(id) {
-  // Assign realistic dates based on project complexity and timeline
-  const dates = {
-    1: "2024-01-15", // UnextDoor
-    2: "2023-11-20", // Zlaark Testimonials
-    3: "2023-10-15", // Zlaark Expense Manager
-    4: "2023-09-10", // Hypeworx
-    5: "2023-08-05", // Shivmani Creations
-    6: "2023-07-12", // Best Diet
-    7: "2023-06-18", // Dentist Pitampura
-    8: "2023-05-25", // Shivai Telerad
-    9: "2024-02-10", // Electric Marshmallow
-    // Add more dates as needed
-  };
-  return dates[id] || "2023-12-01";
-}
-
 function generateSEOTitle(project) {
   const categoryMap = {
     "mobile-apps": "Mobile App Development",

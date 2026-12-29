@@ -4,3 +4,10 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
+
+# The live site is kanishkumar.in; send the old Netlify copy there
+[[redirects]]
+  from = "https://kanishkumar.netlify.app/*"
+  to = "https://kanishkumar.in/:splat"
+  status = 301
+  force = true

@@ -1,18 +1,16 @@
 import AnimatedText from "@/components/AnimatedText";
 import Layout from "@/components/Layout";
-import Head from "next/head";
 import React from "react";
+
+// Placeholder page: keep it out of search until there are articles to show
+export const metadata = {
+  title: "Articles",
+  robots: { index: false, follow: true },
+};
 
 const page = () => {
   return (
     <>
-      <Head>
-        <title>Kanish Kumar | Projects Page</title>
-        <meta
-          name="description"
-          content="Kanish Kumar - I'm freelance web developer"
-        />
-      </Head>
       <main className="w-full bg-light dark:bg-dark flex flex-col items-center justify-center min-h-screen">
         <Layout className="pt-16">
           <AnimatedText

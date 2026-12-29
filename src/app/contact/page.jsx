@@ -1,9 +1,11 @@
+import { generatePageMetadata } from "@/lib/metadata";
 import IDELayout from "../../components/ide/IDELayout";
 
-export const metadata = {
-  title: "Contact | Kanish Kumar - Full Stack Developer",
-  description: "Get in touch with Kanish Kumar for web development, mobile apps, or freelance projects. Available for hire.",
-};
+export const metadata = generatePageMetadata({
+  title: "Contact",
+  description: "Get in touch with Kanish Kumar about web development, mobile app or AI product projects.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return <IDELayout initialTab="contact" />;

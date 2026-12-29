@@ -1,10 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, Star, GitBranch, Eye, Book } from "lucide-react";
-
-// Contribution Graph Colors
-const contributionColors = ["bg-[#161b22]", "bg-[#0e4429]", "bg-[#006d32]", "bg-[#26a641]", "bg-[#39d353]"];
+import { Github, Linkedin, Twitter, Book } from "lucide-react";
 
 export default function About() {
   return (
@@ -21,17 +18,14 @@ export default function About() {
               <span className="hover:underline cursor-pointer">README.md</span>
               <span className="text-[#8b949e] text-xs border border-[#30363d] rounded-full px-2 py-0.5 ml-2">Public</span>
             </div>
-            <div className="flex items-center gap-3 text-sm">
-              <button className="flex items-center gap-1 bg-[#21262d] border border-[#30363d] px-3 py-1 rounded-md hover:bg-[#30363d] text-[#c9d1d9] transition-colors">
-                <Eye size={16} className="text-[#8b949e]" /> Watch <span className="bg-[#30363d] px-1.5 rounded-full text-xs ml-1">12</span>
-              </button>
-              <button className="flex items-center gap-1 bg-[#21262d] border border-[#30363d] px-3 py-1 rounded-md hover:bg-[#30363d] text-[#c9d1d9] transition-colors">
-                <GitBranch size={16} className="text-[#8b949e]" /> Fork <span className="bg-[#30363d] px-1.5 rounded-full text-xs ml-1">45</span>
-              </button>
-              <button className="flex items-center gap-1 bg-[#21262d] border border-[#30363d] px-3 py-1 rounded-md hover:bg-[#30363d] text-[#c9d1d9] transition-colors">
-                <Star size={16} className="text-[#e3b341]" /> Star <span className="bg-[#30363d] px-1.5 rounded-full text-xs ml-1">1.2k</span>
-              </button>
-            </div>
+            <a
+              href="https://github.com/KanishKumar11"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-[#21262d] border border-[#30363d] px-3 py-1 rounded-md hover:bg-[#30363d] text-sm text-[#c9d1d9] transition-colors"
+            >
+              <Github size={16} className="text-[#8b949e]" /> View on GitHub
+            </a>
           </div>
         </div>
 
@@ -50,7 +44,6 @@ export default function About() {
               <span>KanishKumar11</span>
               <span className="font-normal text-[#8b949e]">update README.md</span>
             </div>
-            <div className="text-xs text-[#8b949e] font-mono">latest commit 3d4a21</div>
           </div>
 
           {/* Readme Body */}
@@ -64,9 +57,9 @@ export default function About() {
                 <p className="text-xl md:text-lg text-[#58a6ff] font-medium">Full-Stack Engineer.exe</p>
 
                 <div className="flex justify-center gap-4 mt-6">
-                  <a href="https://github.com/KanishKumar11" className="text-[#8b949e] hover:text-white transition-colors"><Github /></a>
-                  <a href="#" className="text-[#8b949e] hover:text-white transition-colors"><Linkedin /></a>
-                  <a href="#" className="text-[#8b949e] hover:text-white transition-colors"><Twitter /></a>
+                  <a href="https://github.com/KanishKumar11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[#8b949e] hover:text-white transition-colors"><Github /></a>
+                  <a href="https://linkedin.com/in/kanishkumar11" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#8b949e] hover:text-white transition-colors"><Linkedin /></a>
+                  <a href="https://twitter.com/Kanishkumar_11" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="text-[#8b949e] hover:text-white transition-colors"><Twitter /></a>
                 </div>
               </div>
 
@@ -98,37 +91,6 @@ export default function About() {
                       </span>
                     ))}
                   </div>
-                </div>
-              </div>
-
-              <hr className="border-[#30363d] my-8" />
-
-              {/* Contribution Graph */}
-              <h2 className="text-2xl font-bold border-b border-[#30363d] pb-2 mb-6">
-                🟩 Contribution Graph
-              </h2>
-              <div className="w-full overflow-x-auto pb-4 custom-scrollbar">
-                <div className="flex justify-between min-w-[700px]">
-                  {Array.from({ length: 52 }).map((_, weekIndex) => (
-                    <div key={weekIndex} className="flex flex-col gap-1">
-                      {Array.from({ length: 7 }).map((_, dayIndex) => {
-                        const intensity = Math.random() > 0.3 ? Math.floor(Math.random() * 4) + 1 : 0;
-                        return (
-                          <motion.div
-                            key={dayIndex}
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ delay: weekIndex * 0.01 + dayIndex * 0.01 }}
-                            className={`w-3 h-3 rounded-sm ${contributionColors[intensity]} border border-[#1b1f230f]`}
-                            title={`${intensity} contributions`}
-                          />
-                        );
-                      })}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex justify-between text-xs text-[#8b949e] mt-2 font-mono min-w-[700px]">
-                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
                 </div>
               </div>
 

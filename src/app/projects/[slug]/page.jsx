@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowTopRightOnSquareIcon, CodeBracketIcon } from '@heroicons/react/24/outline';
 import { getProjectBySlug, getAllProjectSlugs, getProjectsByCategory } from '@/lib/projects-seo';
-import { generateProjectMetadata, generateProjectStructuredData, getCategoryDisplayName } from '@/lib/metadata';
+import { generateProjectMetadata, generateProjectStructuredData, getCategoryDisplayName, getCategoryPath } from '@/lib/metadata';
 import Breadcrumb from '@/components/Breadcrumb';
 
 // Generate metadata for SEO
@@ -20,6 +20,9 @@ export async function generateMetadata(props) {
 
   return generateProjectMetadata(project);
 }
+
+// Unknown slugs return a real 404 status instead of a streamed 200
+export const dynamicParams = false;
 
 // Generate static params for all projects
 export async function generateStaticParams() {
@@ -46,9 +49,10 @@ export default async function ProjectPage(props) {
   const structuredData = generateProjectStructuredData(project);
 
   // Breadcrumb items
+  const categoryPath = getCategoryPath(project.category);
   const breadcrumbItems = [
     { name: 'Projects', href: '/projects' },
-    { name: getCategoryDisplayName(project.category), href: `/projects/${project.category}` },
+    ...(categoryPath ? [{ name: getCategoryDisplayName(project.category), href: categoryPath }] : []),
     { name: project.title, href: `/projects/${project.slug}` }
   ];
 
@@ -63,7 +67,7 @@ export default async function ProjectPage(props) {
       <div className="min-h-screen bg-white dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Breadcrumb Navigation */}
-          <Breadcrumb items={breadcrumbItems.slice(1)} />
+          <Breadcrumb items={breadcrumbItems} />
 
           {/* Project Header */}
           <div className="mb-12">
@@ -209,15 +213,6 @@ export default async function ProjectPage(props) {
                   <div>
                     <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Category</dt>
                     <dd className="text-sm text-gray-900 dark:text-white">{getCategoryDisplayName(project.category)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">Date</dt>
-                    <dd className="text-sm text-gray-900 dark:text-white">
-                      {new Date(project.dateCreated).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long'
-                      })}
-                    </dd>
                   </div>
                   {project.type && (
                     <div>

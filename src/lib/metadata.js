@@ -45,6 +45,26 @@ export const categoryMetadata = {
   }
 };
 
+// Generate metadata for top-level pages, each with its own canonical and share URL
+export function generatePageMetadata({ title, description, path }) {
+  const url = `${siteConfig.url}${path}`;
+  const images = [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }];
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", url, title, description, siteName: siteConfig.name, images },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      creator: "@Kanishkumar_11",
+      images: [siteConfig.ogImage],
+    },
+  };
+}
+
 // Generate metadata for project pages
 export function generateProjectMetadata(project) {
   const title = `${project.title} - ${getCategoryDisplayName(project.category)} Portfolio`;
@@ -128,9 +148,21 @@ export function getCategoryDisplayName(category) {
     "web-applications": "Web Application Development", 
     "wordpress-sites": "WordPress Development",
     "custom-websites": "Custom Website Development",
+    "ai-ml": "AI Product Development",
     "personal": "Personal Projects"
   };
   return categoryNames[category] || category;
+}
+
+// Landing page for a project category, or null if the category has none
+export function getCategoryPath(category) {
+  const categoryPages = {
+    "mobile-apps": "mobile-app-development",
+    "web-applications": "web-application-development",
+    "wordpress-sites": "wordpress-development",
+    "custom-websites": "custom-website-development",
+  };
+  return categoryPages[category] ? `/projects/${categoryPages[category]}` : null;
 }
 
 export function generateSlug(title) {
@@ -154,7 +186,6 @@ export function generateProjectStructuredData(project) {
       "name": siteConfig.creator,
       "url": siteConfig.url
     },
-    "dateCreated": project.dateCreated || new Date().toISOString(),
     "keywords": project.technologies?.join(", ") || "",
     "genre": getCategoryDisplayName(project.category),
     "workExample": project.link ? {
