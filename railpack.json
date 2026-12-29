@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "packages": { "node": "24.24.0" },
+  "steps": {
+    "os-patch": {
+      "inputs": [{ "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.19" }],
+      "commands": ["apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*"],
+      "deployOutputs": []
+    },
+    "node-only": {
+      "inputs": [{ "step": "packages:mise" }],
+      "commands": ["rm -rf /mise/installs/node/*/lib/node_modules /mise/installs/node/*/bin/npm /mise/installs/node/*/bin/npx /mise/installs/node/*/bin/corepack"],
+      "deployOutputs": []
+    }
+  },
+  "deploy": {
+    "base": { "step": "os-patch" },
+    "inputs": [
+      {
+        "step": "node-only",
+        "include": ["/mise/shims", "/mise/installs", "/usr/local/bin/mise", "/etc/mise/config.toml", "/root/.local/state/mise"]
+      },
+      { "step": "build", "include": ["."] }
+    ],
+    "startCommand": "node node_modules/next/dist/bin/next start"
+  }
+}
