@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -58,10 +59,14 @@ export function Tech({ items }) {
   return <p className="font-code text-xs leading-relaxed text-ide-muted">{items.join(", ")}</p>;
 }
 
-export function ProjectCard({ project, priority = false }) {
+// Only the picture of the card that was opened grows into the project page
+const MORPH = { "open-project": "project-morph", default: "none" };
+
+export function ProjectCard({ project, priority = false, morph = true }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ide-line bg-ide-card focus-within:border-ide-accent hover:border-ide-control">
-      <div className="relative aspect-video overflow-hidden bg-ide-bar">
+      <ViewTransition name={morph ? `project-${project.slug}` : undefined} share={MORPH} default="none">
+      <div className="relative aspect-video overflow-hidden rounded-t-2xl bg-ide-bar">
         <Image
           src={project.img}
           alt=""
@@ -71,9 +76,10 @@ export function ProjectCard({ project, priority = false }) {
           className="object-cover object-top"
         />
       </div>
+      </ViewTransition>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-semibold text-ide-strong">
-          <Link href={`/projects/${project.slug}`} className="outline-none after:absolute after:inset-0 group-hover:text-ide-accent">
+          <Link href={`/projects/${project.slug}`} transitionTypes={morph ? ["open-project"] : undefined} className="outline-none after:absolute after:inset-0 group-hover:text-ide-accent">
             {project.title}
           </Link>
         </h3>

@@ -12,7 +12,8 @@ import CommandPalette from "./CommandPalette";
 import FileIcon from "./FileIcon";
 import Logo from "./Logo";
 import Terminal from "./Terminal";
-import { applyTheme, DEFAULT_THEME, readTheme, THEMES } from "./theme";
+import Scene from "./Scene";
+import { applyTheme, AUTO, readTheme, THEMES } from "./theme";
 
 const TABS_KEY = "openTabs";
 const MAX_TABS = 8;
@@ -167,6 +168,15 @@ function StackPanel({ projects, onPick }) {
 function ThemesPanel({ theme, onTheme }) {
   return (
     <div role="group" aria-label="Colour theme" className="space-y-3 px-3 pt-1">
+      <button
+        type="button"
+        aria-pressed={theme === AUTO}
+        onClick={() => onTheme(AUTO)}
+        className={`w-full rounded-xl px-3 py-2.5 text-left outline-offset-2 ${theme === AUTO ? "bg-ide-selected outline outline-2 outline-ide-accent" : "bg-ide-card hover:bg-ide-hover"}`}
+      >
+        <span className="block text-[13px] font-medium text-ide-strong">Amritsar time</span>
+        <span className="block text-xs text-ide-muted">Changes from dawn to night with my day</span>
+      </button>
       {THEMES.map((t) => (
         <button
           key={t.id}
@@ -203,7 +213,7 @@ export default function Shell({ projects, children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const [theme, setThemeState] = useState(DEFAULT_THEME);
+  const [theme, setThemeState] = useState(AUTO);
   const [navigated, setNavigated] = useState(false);
   const [query, setQuery] = useState("");
   // The prerendered 404 page doesn't know its address, so unknown paths get their tab after load
@@ -242,6 +252,11 @@ export default function Shell({ projects, children }) {
 
   useEffect(() => { setThemeState(readTheme()); }, []);
   useEffect(() => { if (pathname !== firstPath.current) setNavigated(true); }, [pathname]);
+  useEffect(() => {
+    if (theme !== AUTO) return;
+    const id = setInterval(() => { if (readTheme() === AUTO) applyTheme(AUTO); }, 60000);
+    return () => clearInterval(id);
+  }, [theme]);
   const setTheme = useCallback((id) => { applyTheme(id); setThemeState(id); }, []);
 
   // Keep the current page in the tab list, and remember tabs for this visit
@@ -306,6 +321,7 @@ export default function Shell({ projects, children }) {
     ...files.map((f) => ({ label: f.label, note: f.name, href: f.path })),
     ...serviceFiles.map((f) => ({ label: f.label, note: "service", href: f.path })),
     ...projects.map((p) => ({ label: p.title, note: "project", href: `/projects/${p.slug}`, keywords: p.tech.join(" ") })),
+    { label: "Theme: Amritsar time", note: "theme", run: () => setTheme(AUTO) },
     ...THEMES.map((t) => ({ label: `Theme: ${t.name}`, note: "theme", run: () => setTheme(t.id) })),
     { label: "Open terminal", note: "Ctrl+`", run: () => setTerminalOpen(true) },
     { label: "Open GitHub", note: "link", href: profile.links.github },
@@ -317,7 +333,7 @@ export default function Shell({ projects, children }) {
 
   return (
     <div className="fixed inset-0 flex flex-col gap-2.5 p-3 text-ide-text md:static md:block md:p-0">
-      <div aria-hidden="true" className="scene" />
+      <Scene live={pathname === "/"} scrollRef={scrollRef} />
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-ide-button focus:px-4 focus:py-2 focus:text-ide-onAccent">
         Skip to content
       </a>
@@ -360,7 +376,7 @@ export default function Shell({ projects, children }) {
 
       <div className="flex min-h-0 flex-1 gap-2.5 md:block">
         {/* Activity bar and side panel */}
-        <aside className="flex shrink-0 gap-2.5 md:hidden">
+        <aside className="pane-left flex shrink-0 gap-2.5 md:hidden">
           <div role="group" aria-label="Side panels" className="island flex w-14 flex-col items-center gap-1.5 py-2.5">
             <Link href="/" aria-label="Home" className="mb-2 flex items-center justify-center"><Logo size={34} /></Link>
             {PANELS.map(({ id, label, icon: Icon }) => {
@@ -392,7 +408,7 @@ export default function Shell({ projects, children }) {
           )}
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2.5 md:block">
+        <div className="pane-main flex min-w-0 flex-1 flex-col gap-2.5 md:block">
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-ide-line shadow-2xl md:block md:overflow-visible md:rounded-none md:border-0 md:shadow-none">
           {/* Open tabs */}
           <nav aria-label="Open tabs" className="flex shrink-0 gap-1 overflow-x-auto bg-ide-bg p-1.5 md:hidden">
@@ -427,7 +443,7 @@ export default function Shell({ projects, children }) {
       </div>
 
       {/* Status bar */}
-      <footer className="island flex h-8 shrink-0 items-center justify-between px-4 text-xs text-ide-text md:hidden">
+      <footer className="pane-status island flex h-8 shrink-0 items-center justify-between px-4 text-xs text-ide-text md:hidden">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-2 font-medium text-ide-strong"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-ide-mint" /> Taking on new projects</span>
           <LocalTime />

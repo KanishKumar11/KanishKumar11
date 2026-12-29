@@ -3,13 +3,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import { featuredWork, profile, stack } from "@/data/site";
-import { THEMES } from "./theme";
+import { AUTO, THEMES } from "./theme";
 
 const HELP = [
   ["work", "products I've led"],
   ["open <page>", "go to about, projects, clients, contact or a project"],
   ["stack", "what I build with"],
-  ["theme <name>", THEMES.map((t) => t.id).join(", ")],
+  ["theme <name>", [AUTO, ...THEMES.map((t) => t.id)].join(", ")],
   ["hire", "book a call"],
   ["clear", "empty the terminal"],
 ];
@@ -39,8 +39,9 @@ export default function Terminal({ projects, onClose, onTheme }) {
       case "hire": router.push("/book-a-call"); return [{ text: "Opening the calendar.", color: "text-ide-mint" }];
       case "contact": router.push("/contact"); return [{ text: "Opening the contact page.", color: "text-ide-mint" }];
       case "theme": {
+        if (arg === AUTO) { onTheme(AUTO); return [{ text: "Theme now follows the time in Amritsar.", color: "text-ide-mint" }]; }
         const theme = THEMES.find((t) => t.id === arg.replace(/\s+/g, "-") || t.name.toLowerCase() === arg);
-        if (!theme) return [{ text: `Themes: ${THEMES.map((t) => t.id).join(", ")}`, color: "text-ide-amber" }];
+        if (!theme) return [{ text: `Themes: ${[AUTO, ...THEMES.map((t) => t.id)].join(", ")}`, color: "text-ide-amber" }];
         onTheme(theme.id);
         return [{ text: `Theme set to ${theme.name}.`, color: "text-ide-mint" }];
       }

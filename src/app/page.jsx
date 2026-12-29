@@ -1,5 +1,6 @@
 import EditorView from "@/components/shell/EditorView";
-import HeroCode from "@/components/shell/HeroCode";
+import Image from "next/image";
+import ProductWindow from "@/components/shell/ProductWindow";
 import FeaturedWork from "@/components/shell/FeaturedWork";
 import { ButtonLink, CallToAction, Page, Quote, Section, TextLink } from "@/components/shell/ui";
 import { featuredWork, process, profile, testimonials } from "@/data/site";
@@ -26,20 +27,22 @@ export default function HomePage() {
             <h1 className="text-[4.2rem] font-extrabold leading-[1] tracking-tight text-ide-strong xl:text-[3.4rem] md:text-5xl">
               I build SaaS, mobile and AI products.
             </h1>
-            <p className="mt-7 max-w-xl text-xl leading-relaxed text-ide-strong md:mt-5 md:text-lg">
+            <div className="mt-7 flex max-w-xl items-start gap-4 md:mt-5">
+              <Image src="/KanishKumar.webp" alt="" width={128} height={128} priority className="mt-1 h-14 w-14 shrink-0 rounded-full object-cover" />
+              <p className="text-xl leading-relaxed text-ide-strong md:text-lg">
               I'm Kanish Kumar, founder of <TextLink href={profile.links.zlaark}>Zlaark</TextLink>, a product studio in
               Amritsar, India. I lead every project from first scope to launch.
-            </p>
+              </p>
+            </div>
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="/book-a-call">Book a call</ButtonLink>
               <ButtonLink href="/projects" secondary>See my work</ButtonLink>
             </div>
           </div>
-          <HeroCode />
+          <ProductWindow />
         </div>
       </header>
       <Page>
-
         <Section first title="Products I've led" action={<TextLink href="/projects">All projects</TextLink>}>
           <FeaturedWork />
         </Section>

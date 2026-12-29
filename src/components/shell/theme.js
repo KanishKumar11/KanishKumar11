@@ -6,20 +6,41 @@ export const THEMES = [
   { id: "dawn", name: "Dawn" },
 ];
 
-export const DEFAULT_THEME = THEMES[0].id;
+// "auto" follows the time of day in Amritsar until a visitor picks a theme
+export const AUTO = "auto";
 
-export function readTheme() {
-  return document.documentElement.dataset.theme || DEFAULT_THEME;
+// Self-contained because it also runs inside the inline script below. India is UTC+5:30 all year.
+function themeForNow() {
+  const hour = (Date.now() / 36e5 + 5.5) % 24;
+  if (hour < 4 || hour >= 20) return "aurora";
+  if (hour < 6) return "monsoon";
+  return hour < 16 ? "dawn" : "dusk";
 }
 
-export function applyTheme(id) {
+export function readTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (THEMES.some((t) => t.id === saved)) return saved;
+  } catch {}
+  return AUTO;
+}
+
+function show(id) {
+  if (document.documentElement.dataset.theme === id) return;
   const apply = () => { document.documentElement.dataset.theme = id; };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Fade from one landscape to the next where the browser can
-  if (document.startViewTransition && !still) document.startViewTransition(apply);
+  if (document.startViewTransition && !still) document.startViewTransition(apply).ready.catch(() => {}); // a newer change can skip it
   else apply();
-  try { localStorage.setItem("theme", id); } catch {}
 }
 
-// Runs before first paint so a saved theme doesn't flash
-export const themeScript = `try{var t=localStorage.getItem("theme");if(${JSON.stringify(THEMES.map((t) => t.id))}.includes(t))document.documentElement.dataset.theme=t}catch(e){}`;
+export function applyTheme(choice) {
+  show(choice === AUTO ? themeForNow() : choice);
+  try {
+    if (choice === AUTO) localStorage.removeItem("theme");
+    else localStorage.setItem("theme", choice);
+  } catch {}
+}
+
+// Runs before first paint: sets the theme without a flash, and marks the first page of a visit
+export const themeScript = `(function(d){var f=${themeForNow};var t;try{t=localStorage.getItem("theme");if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");d.intro=""}}catch(e){}d.theme=${JSON.stringify(THEMES.map((t) => t.id))}.includes(t)?t:f()})(document.documentElement.dataset)`;

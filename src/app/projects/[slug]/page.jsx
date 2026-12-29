@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { getProjectBySlug, getAllProjectSlugs, getProjectsByCategory } from '@/lib/projects-seo';
@@ -87,7 +88,8 @@ export default async function ProjectPage(props) {
             </div>
           )}
 
-          <div className="relative aspect-video overflow-hidden rounded-lg border border-ide-line bg-ide-bar">
+          <ViewTransition name={`project-${project.slug}`} share={{ "open-project": "project-morph", default: "none" }} default="none">
+          <div className="relative aspect-video overflow-hidden rounded-2xl border border-ide-line bg-ide-bar">
             <Image
               src={project.img}
               alt={`Screenshot of ${project.title}`}
@@ -97,6 +99,7 @@ export default async function ProjectPage(props) {
               className="object-cover object-top"
             />
           </div>
+          </ViewTransition>
 
           <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 md:grid-cols-1 md:gap-y-1">
             <dt className="text-ide-muted">Type</dt>
@@ -114,7 +117,7 @@ export default async function ProjectPage(props) {
           {relatedProjects.length > 0 && (
             <Section title="Related projects">
               <div className="grid grid-cols-2 gap-6 md:grid-cols-1">
-                {relatedProjects.map((p) => <ProjectCard key={p.slug} project={p} />)}
+                {relatedProjects.map((p) => <ProjectCard key={p.slug} project={p} morph={false} />)}
               </div>
             </Section>
           )}

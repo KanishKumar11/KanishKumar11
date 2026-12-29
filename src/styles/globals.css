@@ -67,7 +67,9 @@
 :root,
 [data-theme="dusk"] {
   color-scheme: dark;
-  --scene: url("/scenes/dusk.webp");
+  --scene-sky: url("/scenes/dusk-sky.webp");
+  --scene-far: url("/scenes/dusk-far.webp");
+  --scene-near: url("/scenes/dusk-near.webp");
   --scene-mobile: url("/scenes/dusk-mobile.webp");
   --ide-base: #2b1b3a;
   --ide-bg: rgb(34 24 38);
@@ -98,7 +100,9 @@
 
 [data-theme="aurora"] {
   color-scheme: dark;
-  --scene: url("/scenes/aurora.webp");
+  --scene-sky: url("/scenes/aurora-sky.webp");
+  --scene-far: url("/scenes/aurora-far.webp");
+  --scene-near: url("/scenes/aurora-near.webp");
   --scene-mobile: url("/scenes/aurora-mobile.webp");
   --ide-base: #071225;
   --ide-bg: rgb(9 20 34);
@@ -129,7 +133,9 @@
 
 [data-theme="monsoon"] {
   color-scheme: dark;
-  --scene: url("/scenes/monsoon.webp");
+  --scene-sky: url("/scenes/monsoon-sky.webp");
+  --scene-far: url("/scenes/monsoon-far.webp");
+  --scene-near: url("/scenes/monsoon-near.webp");
   --scene-mobile: url("/scenes/monsoon-mobile.webp");
   --ide-base: #1c2550;
   --ide-bg: rgb(24 28 58);
@@ -160,7 +166,9 @@
 
 [data-theme="dawn"] {
   color-scheme: light;
-  --scene: url("/scenes/dawn.webp");
+  --scene-sky: url("/scenes/dawn-sky.webp");
+  --scene-far: url("/scenes/dawn-far.webp");
+  --scene-near: url("/scenes/dawn-near.webp");
   --scene-mobile: url("/scenes/dawn-mobile.webp");
   --ide-base: #b9cdf3;
   --ide-bg: rgb(255 253 250);
@@ -198,11 +206,101 @@ html {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--ide-base) var(--scene) center / cover no-repeat;
+  overflow: hidden;
+  background: var(--ide-base);
+}
+
+/* Layers are larger than the screen so their edges never show when they move */
+.scene-layer {
+  position: absolute;
+  inset: -5%;
+  background: center / cover no-repeat;
+}
+
+.scene-sky { background-image: var(--scene-sky); }
+.scene-far { background-image: var(--scene-far); }
+.scene-near { background-image: var(--scene-near); }
+
+.scene-sky i {
+  display: none;
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgb(255 255 255 / 0.7);
+  animation: twinkle 6s ease-in-out infinite;
+}
+
+.scene-mist {
+  display: none;
+  position: absolute;
+  inset: 52% -20% 12%;
+  background:
+    radial-gradient(ellipse 38% 45% at 30% 50%, rgb(255 255 255 / 0.16), transparent),
+    radial-gradient(ellipse 42% 38% at 74% 62%, rgb(255 255 255 / 0.13), transparent);
+  animation: mist 46s ease-in-out infinite alternate;
+}
+
+.scene-live .scene-mist,
+.scene-live .scene-sky i { display: block; }
+
+[data-theme="dawn"] .scene-sky i { display: none; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 1; }
+}
+
+@keyframes mist {
+  from { transform: translateX(-9%); }
+  to { transform: translateX(9%); }
 }
 
 @media (max-width: 767px) {
-  .scene { background-image: var(--scene-mobile); height: 100lvh; }
+  .scene { background-image: var(--scene-mobile); background-position: center; background-size: cover; height: 100lvh; }
+  .scene > * { display: none !important; }
+}
+
+/* Panes settle into place on the first page of a visit */
+@media (min-width: 768px) {
+  [data-intro] .pane-left { animation: pane-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; --from: translateX(-40px); }
+  [data-intro] .pane-main { animation: pane-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both; --from: translateY(36px); }
+  [data-intro] .pane-status { animation: pane-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; --from: translateY(30px); }
+}
+
+@keyframes pane-in {
+  from { opacity: 0; transform: var(--from); }
+}
+
+/* Product tour in the hero: pan down the page, hold, then the next one fades in */
+.tour-pan { animation: tour-pan 9s cubic-bezier(0.45, 0, 0.3, 1) both; }
+.tour-progress { transform-origin: left; animation: tour-progress 9s linear both; }
+.tour-fade { animation: tour-fade 0.5s ease-out; }
+.tour-hold,
+.is-paused .tour-pan,
+.is-paused .tour-progress { animation-play-state: paused; }
+
+/* Image is 2.1 times as tall as it is wide, in a 16:10 frame */
+@keyframes tour-pan {
+  0%, 14% { transform: translateY(0); }
+  88%, 100% { transform: translateY(-70.2%); }
+}
+
+@keyframes tour-progress {
+  from { transform: scaleX(0); }
+}
+
+@keyframes tour-fade {
+  from { opacity: 0; }
+}
+
+/* A project's picture grows into its page, passing under the status bar */
+.pane-status { view-transition-name: status-bar; }
+
+::view-transition-group(.project-morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 /* One floating pane of the editor */
@@ -237,30 +335,6 @@ html {
   color: var(--ide-onAccent);
 }
 
-/* Hero code types in once */
-.type-line {
-  animation: type-in 0.45s steps(24, end) both;
-}
-
-@keyframes type-in {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
-}
-
-.caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.15em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--ide-amber);
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
 .page-enter {
   animation: page-enter 0.25s ease-out;
 }
@@ -275,6 +349,16 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tour-pan,
+  .tour-progress,
+  .scene-sky i,
+  .scene-mist { animation: none !important; }
+  .tour-toggle { display: none; }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+
   *,
   *::before,
   *::after {
