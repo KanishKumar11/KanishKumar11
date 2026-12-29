@@ -39,14 +39,15 @@ export default function ProductWindow() {
         </button>
       </div>
 
+      <div className="grid grid-cols-[1fr_250px] lg:grid-cols-1">
       <div className="relative aspect-[16/10] overflow-hidden bg-ide-bg">
         {shown.map(({ index, id }) => (
           <div key={id} className={`absolute inset-0 ${id ? "tour-fade" : ""}`}>
             <Image
               src={tall(featuredWork[index])}
               alt={id === current.id ? `${featuredWork[index].name} website` : ""}
-              width={960}
-              height={2016}
+              width={1280}
+              height={2688}
               unoptimized
               priority={id === 0}
               onAnimationEnd={() => { if (id === current.id) open((index + 1) % featuredWork.length); }}
@@ -56,7 +57,7 @@ export default function ProductWindow() {
         ))}
       </div>
 
-      <div className="flex border-y border-ide-line">
+      <div className="grid grid-rows-4 border-l border-ide-line lg:flex lg:border-l-0 lg:border-t">
         {featuredWork.map((w, i) => {
           const on = i === current.index;
           return (
@@ -65,17 +66,16 @@ export default function ProductWindow() {
               type="button"
               aria-pressed={on}
               onClick={() => open(i)}
-              className={`relative flex-auto whitespace-nowrap px-2 py-2.5 text-[13px] font-medium xs:text-xs ${on ? "text-ide-strong" : "text-ide-muted hover:bg-ide-hover hover:text-ide-strong"}`}
+              className={`relative flex flex-col justify-center border-b border-ide-line px-4 text-left last:border-b-0 lg:flex-auto lg:items-center lg:border-b-0 lg:px-2 lg:py-3 ${on ? "bg-ide-selected text-ide-strong" : "text-ide-muted hover:bg-ide-hover hover:text-ide-strong"}`}
             >
-              {w.name}
-              {on && <span key={current.id} aria-hidden="true" className="tour-progress absolute inset-x-0 -bottom-px h-0.5 bg-ide-accent" />}
+              <span className="whitespace-nowrap font-semibold xs:text-xs md:text-[13px]">{w.name}</span>
+              <span className="mt-0.5 text-[13px] text-ide-muted lg:hidden">{w.kind}</span>
+              {on && <span key={current.id} aria-hidden="true" className="tour-progress absolute inset-x-0 bottom-0 h-0.5 bg-ide-button" />}
             </button>
           );
         })}
       </div>
-      <p className="min-h-[5rem] px-4 py-3.5 text-sm leading-relaxed">
-        <span className="font-semibold text-ide-strong">{work.kind}.</span> {work.summary}
-      </p>
+      </div>
     </section>
   );
 }

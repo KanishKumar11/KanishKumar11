@@ -1,13 +1,10 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 
-// How far each layer moves: [with the pointer, with scrolling], in pixels
-const DEPTH = [[5, 6], [16, 18], [36, 40]];
-const STARS = [[6, 12], [17, 30], [24, 8], [33, 21], [41, 11], [48, 33], [56, 7], [63, 24], [71, 13], [90, 9], [95, 28], [78, 31]];
-
-// The landscape behind the editor. Hills drift with the pointer and scrolling while the homepage is open.
+// Daylight from a window, falling on the wall behind the editor.
+// On the homepage it shifts slightly with the pointer and scrolling.
 export default function Scene({ live, scrollRef }) {
-  const layers = useRef([]);
+  const light = useRef(null);
 
   useEffect(() => {
     if (!live || !matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) return;
@@ -17,13 +14,11 @@ export default function Scene({ live, scrollRef }) {
     let frame = 0;
 
     const draw = () => {
-      at.x += (target.x - at.x) * 0.08;
-      at.y += (target.y - at.y) * 0.12;
+      at.x += (target.x - at.x) * 0.06;
+      at.y += (target.y - at.y) * 0.1;
       const settled = Math.abs(target.x - at.x) + Math.abs(target.y - at.y) < 0.002;
       if (settled) Object.assign(at, target);
-      layers.current.forEach((el, i) => {
-        el.style.transform = `translate3d(${(-at.x * DEPTH[i][0]).toFixed(2)}px, ${(-at.y * DEPTH[i][1]).toFixed(2)}px, 0)`;
-      });
+      light.current.style.transform = `translate3d(${(at.x * 26).toFixed(2)}px, ${(at.y * 70).toFixed(2)}px, 0) skewX(${(at.x * -1.5).toFixed(3)}deg)`;
       frame = settled ? 0 : requestAnimationFrame(draw);
     };
     const start = () => { if (!frame) frame = requestAnimationFrame(draw); };
@@ -39,15 +34,9 @@ export default function Scene({ live, scrollRef }) {
     };
   }, [live, scrollRef]);
 
-  const layer = (i) => (el) => { if (el) layers.current[i] = el; };
   return (
-    <div aria-hidden="true" className={`scene ${live ? "scene-live" : ""}`}>
-      <div ref={layer(0)} className="scene-layer scene-sky">
-        {STARS.map(([x, y], i) => <i key={x} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-i * 1.7}s` }} />)}
-      </div>
-      <div ref={layer(1)} className="scene-layer scene-far" />
-      <div className="scene-mist" />
-      <div ref={layer(2)} className="scene-layer scene-near" />
+    <div aria-hidden="true" className="scene">
+      <div ref={light} className="scene-light" />
     </div>
   );
 }

@@ -1,9 +1,8 @@
-// Each theme pairs a landscape in public/scenes with colours in globals.css
+// Each theme is a time of day: light in public/light, colours in globals.css
 export const THEMES = [
-  { id: "dusk", name: "Dusk" },
-  { id: "aurora", name: "Aurora" },
-  { id: "monsoon", name: "Monsoon" },
-  { id: "dawn", name: "Dawn" },
+  { id: "day", name: "Day" },
+  { id: "evening", name: "Evening" },
+  { id: "night", name: "Night" },
 ];
 
 // "auto" follows the time of day in Amritsar until a visitor picks a theme
@@ -12,9 +11,8 @@ export const AUTO = "auto";
 // Self-contained because it also runs inside the inline script below. India is UTC+5:30 all year.
 function themeForNow() {
   const hour = (Date.now() / 36e5 + 5.5) % 24;
-  if (hour < 4 || hour >= 20) return "aurora";
-  if (hour < 6) return "monsoon";
-  return hour < 16 ? "dawn" : "dusk";
+  if (hour < 6 || hour >= 20) return "night";
+  return hour < 16 ? "day" : "evening";
 }
 
 export function readTheme() {
@@ -29,7 +27,7 @@ function show(id) {
   if (document.documentElement.dataset.theme === id) return;
   const apply = () => { document.documentElement.dataset.theme = id; };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Fade from one landscape to the next where the browser can
+  // Fade from one time of day to the next where the browser can
   if (document.startViewTransition && !still) document.startViewTransition(apply).ready.catch(() => {}); // a newer change can skip it
   else apply();
 }

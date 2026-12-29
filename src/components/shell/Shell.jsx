@@ -175,7 +175,7 @@ function ThemesPanel({ theme, onTheme }) {
         className={`w-full rounded-xl px-3 py-2.5 text-left outline-offset-2 ${theme === AUTO ? "bg-ide-selected outline outline-2 outline-ide-accent" : "bg-ide-card hover:bg-ide-hover"}`}
       >
         <span className="block text-[13px] font-medium text-ide-strong">Amritsar time</span>
-        <span className="block text-xs text-ide-muted">Changes from dawn to night with my day</span>
+        <span className="block text-xs text-ide-muted">Follows my day, from morning to night</span>
       </button>
       {THEMES.map((t) => (
         <button
@@ -183,7 +183,7 @@ function ThemesPanel({ theme, onTheme }) {
           type="button"
           aria-pressed={theme === t.id}
           onClick={() => onTheme(t.id)}
-          style={{ backgroundImage: `url(/scenes/${t.id}-card.webp)` }}
+          style={{ backgroundImage: `url(/light/${t.id}-card.webp)` }}
           className={`flex h-24 w-full items-end rounded-xl bg-cover bg-center p-2 outline-offset-2 ${theme === t.id ? "outline outline-2 outline-ide-accent" : "hover:brightness-110"}`}
         >
           <span className="rounded-md bg-black/60 px-2 py-0.5 text-[13px] font-medium text-white">{t.name}</span>

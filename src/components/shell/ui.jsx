@@ -13,7 +13,7 @@ export function Page({ children }) {
 export function PageHeader({ title, children }) {
   return (
     <header className="mb-12 md:mb-9">
-      <h1 className="text-5xl font-bold leading-tight tracking-tight text-ide-strong md:text-4xl">{title}</h1>
+      <h1 className="text-5xl font-semibold leading-tight tracking-tight text-ide-strong md:text-4xl">{title}</h1>
       {children && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ide-text md:text-base">{children}</p>}
     </header>
   );
@@ -23,7 +23,7 @@ export function Section({ title, action, first, children }) {
   return (
     <section className={first ? undefined : "mt-20 md:mt-14"}>
       <div className="mb-7 flex items-baseline justify-between gap-4">
-        <h2 className="text-2xl font-bold tracking-tight text-ide-strong md:text-xl">{title}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-ide-strong md:text-xl">{title}</h2>
         {action}
       </div>
       {children}
@@ -109,7 +109,7 @@ export function Quote({ item }) {
 export function CallToAction({ title, children }) {
   return (
     <section className="mt-20 rounded-2xl border border-ide-line bg-ide-card p-8 md:mt-14 md:p-6">
-      <h2 className="text-2xl font-bold tracking-tight text-ide-strong md:text-xl">{title}</h2>
+      <h2 className="text-2xl font-semibold tracking-tight text-ide-strong md:text-xl">{title}</h2>
       <p className="mb-6 mt-3 max-w-xl leading-relaxed">{children}</p>
       <div className="flex flex-wrap gap-3">
         <ButtonLink href="/book-a-call">Book a call</ButtonLink>

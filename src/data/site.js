@@ -1,6 +1,6 @@
 export const profile = {
   name: "Kanish Kumar",
-  role: "Founder and lead engineer at Zlaark",
+  role: "Software engineer and founder of Zlaark",
   headline: "I lead product engineering at Zlaark, building SaaS, mobile and AI products from first scope to launch.",
   location: "Amritsar, India",
   timeZone: "Asia/Kolkata",
@@ -60,11 +60,48 @@ export const featuredWork = [
   },
 ];
 
-export const process = [
-  { title: "Understand", text: "We talk through the problem, the users and what has to be true at launch." },
-  { title: "Scope", text: "You get a written scope and a fixed price, paid in milestones." },
-  { title: "Build", text: "A working link you can open and a demo every week." },
-  { title: "Launch", text: "Release, handover and monthly support if you want it." },
+// The hard part of each lead product, from the published case studies.
+// Each flow is a list of steps; a step with several entries happens side by side.
+export const engineering = [
+  {
+    product: "Mending Mind",
+    title: "Three ways to confirm a payment, one booking",
+    problem: "A payment can be confirmed by the browser, by Razorpay's webhook, or by a sweep that finds abandoned checkouts. Handle them separately and someone is charged without getting their session.",
+    answer: "All three go through one settlement step that is safe to run twice. A nightly job catches anything paid but not yet booked.",
+    flow: [["Browser", "Razorpay webhook", "Checkout sweep"], ["*Settle once"], ["Session booked"]],
+    scale: "460 API routes, 100 data models, 8 role-based panels",
+  },
+  {
+    product: "HR Book",
+    title: "A payroll run that can't pay twice",
+    problem: "Provident fund, state insurance, professional tax, TDS under two regimes, loans and overtime all have to come out right every month, and a late edit can undo it.",
+    answer: "Each run moves through fixed stages. Locking it also marks the expense claims it pays, so nobody is reimbursed twice. Tests check every calculator against known scenarios.",
+    flow: [["Open"], ["*Locked"], ["Finalised"], ["Published"], ["Paid"]],
+    scale: "20+ modules, 5 apps, 110,000 lines in the API",
+  },
+  {
+    product: "Firstrank",
+    title: "Read the textbook once",
+    problem: "Lesson plans used to send up to 24,000 characters of textbook to the AI on every request. That was slow and expensive.",
+    answer: "Each book is now split up and indexed once, and a request pulls only the four or five passages it needs. Student details are pseudonymised before anything reaches a model.",
+    flow: [["Textbook"], ["*Index once"], ["4-5 passages"], ["Lesson plan"]],
+    scale: "About 70 modules, 300 screens, 200 database tables",
+  },
+  {
+    product: "Velotra",
+    title: "When an AI provider fails, the product doesn't",
+    problem: "AI video and image models are spread across a dozen vendors, each with its own limits, content rules and ways of failing.",
+    answer: "Every vendor sits behind its own adapter. The platform recognises the kind of failure and can switch provider. If a job still fails, its credits come back automatically.",
+    flow: [["Job"], ["*Read the failure"], ["Another provider", "Refund credits"]],
+    scale: "54 AI models, 770 API routes across 55 modules",
+  },
+];
+
+export const studioPromises = [
+  ["You talk to me", "I'm on every project and every call. There is no account manager in between."],
+  ["You see working software", "Every week there's a short demo call and a working link to try."],
+  ["You hear what can wait", "If the scope is too big for a first version, I say so before you pay for it."],
+  ["The price is fixed", "It's agreed for the scope and paid in milestones. The code and accounts are yours."],
 ];
 
 export const testimonials = [
@@ -112,7 +149,7 @@ export const clients = [
 ];
 
 export const timeline = [
-  { period: "Jan 2025 - Present", role: "Founder", company: "Zlaark", text: "Started a product studio for web, mobile and AI products. I lead every project." },
+  { period: "2024 - Present", role: "Founder and lead engineer", company: "Zlaark", text: "Started a product studio for web, mobile and AI products. I lead every project, from the first call to launch." },
   { period: "July 2024 - Jan 2025", role: "Junior Full Stack Developer", company: "Sow Tech", text: "Built complex web applications, with a focus on performance and state management." },
   { period: "Jan 2024 - July 2024", role: "Full Stack Web Developer Intern", company: "Sow Tech", text: "Built full-stack applications with React, Next.js, Tailwind CSS, MongoDB and Zustand." },
   { period: "May 2023 - June 2023", role: "Front-end Web Developer Intern", company: "SuperBeta", text: "Turned wireframes into responsive interfaces and improved site performance." },

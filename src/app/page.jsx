@@ -1,9 +1,8 @@
 import EditorView from "@/components/shell/EditorView";
-import Image from "next/image";
 import ProductWindow from "@/components/shell/ProductWindow";
-import FeaturedWork from "@/components/shell/FeaturedWork";
-import { ButtonLink, CallToAction, Page, Quote, Section, TextLink } from "@/components/shell/ui";
-import { featuredWork, process, profile, testimonials } from "@/data/site";
+import Engineering from "@/components/shell/Engineering";
+import { ButtonLink, CallToAction, Page, TextLink } from "@/components/shell/ui";
+import { engineering, featuredWork, profile, studioPromises } from "@/data/site";
 
 export const metadata = {
   alternates: { canonical: "https://kanishkumar.in" },
@@ -15,58 +14,74 @@ export const kanish = ${JSON.stringify({
   role: profile.role,
   location: profile.location,
   work: featuredWork.map(({ name, kind, year, summary, stack, live }) => ({ name, kind, year, summary, stack, live })),
-  process,
+  hardParts: engineering.map(({ product, title, answer }) => ({ product, title, answer })),
 }, null, 2)};`;
 
 export default function HomePage() {
   return (
     <EditorView file="home.tsx" source={source}>
-      <header className="hero-scrim flex min-h-[calc(100vh-148px)] items-center md:min-h-0">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-[1.15fr_1fr] items-center gap-14 px-10 py-14 xl:gap-8 lg:grid-cols-1 lg:gap-12 lg:px-8 md:px-5 md:py-14">
-          <div>
-            <h1 className="text-[4.2rem] font-extrabold leading-[1] tracking-tight text-ide-strong xl:text-[3.4rem] md:text-5xl">
-              I build SaaS, mobile and AI products.
-            </h1>
-            <div className="mt-7 flex max-w-xl items-start gap-4 md:mt-5">
-              <Image src="/KanishKumar.webp" alt="" width={128} height={128} priority className="mt-1 h-14 w-14 shrink-0 rounded-full object-cover" />
-              <p className="text-xl leading-relaxed text-ide-strong md:text-lg">
-              I'm Kanish Kumar, founder of <TextLink href={profile.links.zlaark}>Zlaark</TextLink>, a product studio in
-              Amritsar, India. I lead every project from first scope to launch.
-              </p>
-            </div>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/book-a-call">Book a call</ButtonLink>
-              <ButtonLink href="/projects" secondary>See my work</ButtonLink>
-            </div>
+      <header className="hero-scrim">
+        <div className="mx-auto max-w-5xl px-10 pb-16 pt-20 lg:px-8 md:px-5 md:pb-12 md:pt-12">
+          <h1 className="max-w-3xl text-6xl font-semibold leading-[1.04] tracking-[-0.035em] text-ide-strong xl:text-5xl md:text-[2.6rem]">
+            I build software products, and run the studio that ships them.
+          </h1>
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ide-strong md:text-lg">
+            I'm Kanish Kumar, a software engineer in Amritsar, India. I founded{" "}
+            <TextLink href={profile.links.zlaark}>Zlaark</TextLink> in 2024, and I lead the engineering on every product we take on.
+          </p>
+          <div className="mb-14 mt-8 flex flex-wrap gap-3 md:mb-10">
+            <ButtonLink href="/book-a-call">Book a call</ButtonLink>
+            <ButtonLink href="/projects" secondary>See my work</ButtonLink>
           </div>
           <ProductWindow />
         </div>
       </header>
       <Page>
-        <Section first title="Products I've led" action={<TextLink href="/projects">All projects</TextLink>}>
-          <FeaturedWork />
-        </Section>
+        <section>
+          <h2 className="text-4xl font-semibold tracking-tight text-ide-strong md:text-3xl">The hard parts</h2>
+          <p className="mb-16 mt-4 max-w-2xl text-lg leading-relaxed md:mb-12">
+            Most of a product is ordinary work. These are the problems that weren't, and how each one was solved.
+          </p>
+          <Engineering />
+        </section>
 
-        <Section title="How a project runs">
-          <ol className="grid grid-cols-4 gap-8 lg:grid-cols-2 md:grid-cols-1 md:gap-6">
-            {process.map((step, i) => (
-              <li key={step.title}>
-                <p aria-hidden="true" className="font-code text-3xl text-ide-accent">{i + 1}</p>
-                <h3 className="mt-3 text-lg font-semibold text-ide-strong">{step.title}</h3>
-                <p className="mt-2 leading-relaxed">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section title="What clients say" action={<TextLink href="/clients">All testimonials</TextLink>}>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-1">
-            {testimonials.slice(0, 2).map((t) => <Quote key={t.name} item={t} />)}
+        <section className="mt-28 border-t border-ide-line pt-16 md:mt-20 md:pt-12">
+          <div className="grid grid-cols-[1fr_1.1fr] gap-16 lg:grid-cols-1 lg:gap-10">
+            <div>
+              <h2 className="text-4xl font-semibold leading-tight tracking-tight text-ide-strong md:text-3xl">Zlaark, the studio I run</h2>
+              <p className="mt-5 leading-relaxed">
+                I started Zlaark after watching founders talk to one person on a sales call and never hear from that person
+                again. So when you ask why something was built a certain way, the person answering is the one who decided it.
+              </p>
+              <p className="mt-4 leading-relaxed">
+                We're a small team that has launched more than 35 websites and apps. I keep the number of projects low enough
+                to stay on all of them.
+              </p>
+              <p className="mt-6 font-medium"><TextLink href={profile.links.zlaark}>Visit zlaark.com</TextLink></p>
+            </div>
+            <dl className="divide-y divide-ide-line">
+              {studioPromises.map(([title, text]) => (
+                <div key={title} className="py-5 first:pt-1">
+                  <dt className="text-lg font-semibold text-ide-strong">{title}</dt>
+                  <dd className="mt-1 leading-relaxed">{text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </Section>
+        </section>
 
-        <CallToAction title="Have a product in mind?">
-          Book a 30-minute call or send me a short description. I'll tell you how I'd approach it.
+        <figure className="mt-28 md:mt-20">
+          <blockquote className="max-w-4xl text-3xl font-medium leading-snug tracking-tight text-ide-strong md:text-2xl">
+            “Your problem-solving skills, quick delivery, and attention to detail have been outstanding.”
+          </blockquote>
+          <figcaption className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
+            <span><span className="font-semibold text-ide-strong">Shiv Pratap Singh Dangi</span>, founder of Sourcing Screen</span>
+            <TextLink href="/clients">Read all testimonials</TextLink>
+          </figcaption>
+        </figure>
+
+        <CallToAction title="Have something hard to build?">
+          Tell me about it on a 30-minute call, or send a short description. You'll be talking to the engineer who would lead it.
         </CallToAction>
       </Page>
     </EditorView>

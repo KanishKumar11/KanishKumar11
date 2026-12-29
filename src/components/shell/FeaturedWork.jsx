@@ -2,15 +2,12 @@ import Image from "next/image";
 import { featuredWork } from "@/data/site";
 import { Tech, TextLink } from "./ui";
 
-// Each product sits in its own landscape
-const SCENES = ["dusk", "dawn", "monsoon", "aurora"];
-
 export default function FeaturedWork() {
   return (
     <div className="grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-1 md:gap-y-12">
-      {featuredWork.map((w, i) => (
+      {featuredWork.map((w) => (
         <article key={w.name} className="group">
-          <a href={w.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${w.name}`} style={{ backgroundImage: `url(/scenes/${SCENES[i % SCENES.length]}-card.webp)` }} className="block overflow-hidden rounded-2xl bg-cover bg-center px-8 pt-10 md:px-5 md:pt-7">
+          <a href={w.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${w.name}`} className="block overflow-hidden rounded-2xl border border-ide-line bg-ide-card px-8 pt-10 md:px-5 md:pt-7">
             <Image
               src={w.image}
               alt={`${w.name} homepage`}

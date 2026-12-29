@@ -2,14 +2,9 @@ import Shell from "@/components/shell/Shell";
 import { themeScript } from "@/components/shell/theme";
 import { enhancedProjects } from "@/lib/projects-seo";
 import "../styles/globals.css";
-import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
-
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-});
 
 const body = Hanken_Grotesk({
   subsets: ["latin"],
@@ -29,10 +24,10 @@ const projectIndex = enhancedProjects.map(({ slug, title, type, technologies }) 
 export const metadata = {
   metadataBase: new URL('https://kanishkumar.in'),
   title: {
-    default: "Kanish Kumar - Full-Stack Developer",
-    template: "%s | Kanish Kumar - Full-Stack Developer"
+    default: "Kanish Kumar - Software Engineer and Founder of Zlaark",
+    template: "%s | Kanish Kumar"
   },
-  description: "Full-stack developer specializing in mobile app development, web applications, WordPress sites, and AI integration. Expert in React Native, Next.js, and modern web technologies.",
+  description: "Software engineer in Amritsar, India, and founder of the product studio Zlaark. I build SaaS, mobile and AI products with Next.js, NestJS and React Native.",
   keywords: [
     "full-stack developer",
     "React Native developer",
@@ -57,8 +52,8 @@ export const metadata = {
     type: "website",
     locale: "en_US",
     url: "https://kanishkumar.in",
-    title: "Kanish Kumar - Full-Stack Developer",
-    description: "Full-stack developer specializing in mobile app development, web applications, WordPress sites, and AI integration. Expert in React Native, Next.js, and modern web technologies.",
+    title: "Kanish Kumar - Software Engineer and Founder of Zlaark",
+    description: "Software engineer in Amritsar, India, and founder of the product studio Zlaark. I build SaaS, mobile and AI products with Next.js, NestJS and React Native.",
     siteName: "Kanish Kumar Portfolio",
     images: [
       {
@@ -71,8 +66,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kanish Kumar - Full-Stack Developer",
-    description: "Full-stack developer specializing in mobile app development, web applications, WordPress sites, and AI integration.",
+    title: "Kanish Kumar - Software Engineer and Founder of Zlaark",
+    description: "Software engineer in Amritsar, India, and founder of the product studio Zlaark. I build SaaS, mobile and AI products with Next.js, NestJS and React Native.",
     creator: "@Kanishkumar_11",
     images: ["/images/og/default-og.jpg"],
   },
@@ -118,10 +113,11 @@ export default function RootLayout({ children }) {
                 "https://github.com/KanishKumar11",
                 "https://linkedin.com/in/kanishkumar11"
               ],
-              "jobTitle": "Full-Stack Developer",
+              "jobTitle": "Software Engineer and Founder",
               "worksFor": {
                 "@type": "Organization",
-                "name": "Freelance"
+                "name": "Zlaark",
+                "url": "https://zlaark.com"
               },
               "knowsAbout": [
                 "React Native Development",
@@ -131,12 +127,12 @@ export default function RootLayout({ children }) {
                 "Web Application Development",
                 "AI Integration"
               ],
-              "description": "Full-stack developer specializing in mobile app development, web applications, WordPress sites, and AI integration."
+              "description": "Software engineer in Amritsar, India, and founder of the product studio Zlaark. I build SaaS, mobile and AI products with Next.js, NestJS and React Native."
             })
           }}
         />
       </head>
-      <body className={`${display.variable} ${body.variable} ${jetbrainsMono.variable} font-mont bg-transparent text-ide-text`}>
+      <body className={`${body.variable} ${jetbrainsMono.variable} font-mont bg-transparent text-ide-text`}>
         <NextTopLoader color="var(--ide-button)" showSpinner={false} />
         <Shell projects={projectIndex}>{children}</Shell>
 

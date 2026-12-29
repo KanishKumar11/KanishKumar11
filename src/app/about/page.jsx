@@ -6,7 +6,7 @@ import { profile, stack, timeline } from "@/data/site";
 
 export const metadata = generatePageMetadata({
   title: "About",
-  description: "Kanish Kumar is a full-stack developer and the founder of Zlaark, building web apps, mobile apps and AI products with React, Next.js and React Native.",
+  description: "Kanish Kumar is a software engineer and the founder of Zlaark, building web apps, mobile apps and AI products with React, Next.js and React Native.",
   path: "/about",
 });
 
@@ -29,11 +29,11 @@ export default function AboutPage() {
         <header className="flex items-start gap-8 md:flex-col md:gap-5">
           <Image src="/KanishKumar.webp" alt="Kanish Kumar" width={128} height={128} priority className="h-32 w-32 rounded-lg object-cover md:h-24 md:w-24" />
           <div>
-            <h1 className="text-4xl font-bold tracking-tight text-ide-strong md:text-3xl">About Kanish Kumar</h1>
+            <h1 className="text-5xl font-semibold tracking-tight text-ide-strong md:text-4xl">About Kanish Kumar</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed md:text-base">
-              Kanish Kumar is a full-stack developer in Amritsar, India, and the founder of{" "}
+              Kanish Kumar is a software engineer in Amritsar, India, and the founder of{" "}
               <TextLink href={profile.links.zlaark}>Zlaark</TextLink>, a product studio for web, mobile and AI products.
-              He leads every project at the studio, from first scope to launch.
+              He leads the engineering on every project, from the first call to launch.
             </p>
             <p className="mt-5 flex flex-wrap gap-6">
               <TextLink href={profile.links.github}>GitHub</TextLink>
