@@ -17,6 +17,7 @@ module.exports = {
     extend: {
       fontFamily: {
         mont: ["var(--font-mont)", ...fontFamily.sans],
+        code: ["var(--font-code)", ...fontFamily.mono],
       },
       backgroundImage: {
         notFound: "radial-gradient(circle, #240015 0%, #12000b 100%)",
@@ -47,6 +48,13 @@ module.exports = {
       colors: {
         dark: "#1b1b1b",
         light: "#f5f5f5",
+        // VS Code dark theme
+        ide: {
+          bg: "#1e1e1e", panel: "#252526", tab: "#2d2d2d", bar: "#333333", line: "#3c3c3c",
+          control: "#6b6b6b", input: "#313131", hover: "#2f3335", selected: "#37373d",
+          text: "#d4d4d4", muted: "#a8a8a8", accent: "#4fc1ff",
+          button: "#0e639c", buttonHover: "#1177bb", status: "#006bb3",
+        },
         primaryo: "#B63E96", // 240,86,199
         primaryDark: "#58E6D9", // 80,230,217
 

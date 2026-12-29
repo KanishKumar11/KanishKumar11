@@ -1,0 +1,56 @@
+"use client";
+import React, { useState } from "react";
+
+const TOKEN = /("(?:[^"\\]|\\.)*")(\s*:)?|(\b(?:export|const|true|false|null)\b)|(^#+ .*$)|(^\/\/.*$)/gm;
+
+function highlight(line) {
+  const out = [];
+  let last = 0;
+  for (const m of line.matchAll(TOKEN)) {
+    if (m.index > last) out.push(line.slice(last, m.index));
+    const color = m[2] ? "text-[#9cdcfe]" : m[1] ? "text-[#ce9178]" : m[5] ? "text-[#6a9955]" : "text-[#569cd6]";
+    out.push(<span key={m.index} className={color}>{m[1] || m[0]}</span>);
+    if (m[2]) out.push(m[2]);
+    last = m.index + m[0].length;
+  }
+  out.push(line.slice(last));
+  return out;
+}
+
+// Readable page first, with the same content available as source
+export default function EditorView({ file, source, children }) {
+  const [view, setView] = useState("preview");
+  return (
+    <>
+      <div className="flex h-9 items-center justify-between border-b border-ide-line px-6 md:hidden">
+        <span className="font-code text-xs text-ide-muted">portfolio / {file}</span>
+        <div role="group" aria-label="View" className="flex gap-1">
+          {["preview", "source"].map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => setView(v)}
+              className={`rounded px-2 py-0.5 text-xs capitalize ${view === v ? "bg-ide-selected text-white" : "text-ide-muted hover:text-white"}`}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div hidden={view !== "preview"}>{children}</div>
+      {view === "source" && (
+        <pre className="overflow-x-auto py-4 font-code text-[13px] leading-6 text-ide-text">
+          <code>
+            {source.split("\n").map((line, i) => (
+              <span key={i} className="flex">
+                <span aria-hidden="true" className="w-14 shrink-0 select-none pr-5 text-right text-[#858585]">{i + 1}</span>
+                <span className="whitespace-pre-wrap break-words pr-6">{line ? highlight(line) : " "}</span>
+              </span>
+            ))}
+          </code>
+        </pre>
+      )}
+    </>
+  );
+}

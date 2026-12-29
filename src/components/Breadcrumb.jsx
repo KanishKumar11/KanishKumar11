@@ -1,7 +1,4 @@
-"use client";
-
 import Link from 'next/link';
-import { ChevronRightIcon, HomeIcon } from '@heroicons/react/24/outline';
 import { generateBreadcrumbStructuredData } from '@/lib/metadata';
 
 export default function Breadcrumb({ items }) {
@@ -21,37 +18,19 @@ export default function Breadcrumb({ items }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       
-      {/* Breadcrumb Navigation */}
-      <nav className="flex mb-8" aria-label="Breadcrumb">
-        <ol className="inline-flex items-center space-x-1 md:space-x-3">
-          {breadcrumbs.map((crumb, index) => (
-            <li key={crumb.href} className="inline-flex items-center">
-              {index > 0 && (
-                <ChevronRightIcon className="w-4 h-4 text-gray-400 mx-2" />
-              )}
-              
-              {index === 0 ? (
-                <Link
-                  href={crumb.href}
-                  className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-orange-600 dark:text-gray-400 dark:hover:text-orange-400"
-                >
-                  <HomeIcon className="w-4 h-4 mr-2" />
-                  {crumb.name}
-                </Link>
-              ) : index === breadcrumbs.length - 1 ? (
-                <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                  {crumb.name}
-                </span>
-              ) : (
-                <Link
-                  href={crumb.href}
-                  className="text-sm font-medium text-gray-700 hover:text-orange-600 dark:text-gray-400 dark:hover:text-orange-400"
-                >
-                  {crumb.name}
-                </Link>
-              )}
-            </li>
-          ))}
+      <nav className="mb-8 text-sm" aria-label="Breadcrumb">
+        <ol className="flex flex-wrap gap-x-2 gap-y-1 text-ide-muted">
+          {breadcrumbs.map((crumb, index) => {
+            const last = index === breadcrumbs.length - 1;
+            return (
+              <li key={crumb.href} className="flex gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {last
+                  ? <span aria-current="page">{crumb.name}</span>
+                  : <Link href={crumb.href} className="hover:text-white hover:underline">{crumb.name}</Link>}
+              </li>
+            );
+          })}
         </ol>
       </nav>
     </>

@@ -1,17 +1,24 @@
-import FloatingNav from "@/components/FloatingNav";
-import CustomCursor from "@/components/CustomCursor";
-import Footer from "@/components/Footer";
+import Shell from "@/components/shell/Shell";
+import { enhancedProjects } from "@/lib/projects-seo";
 import "../styles/globals.css";
-import { Montserrat } from "next/font/google";
+import { JetBrains_Mono, Montserrat } from "next/font/google";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
-import SmoothScroll from "@/components/hooks/SmoothScroll";
-import NoiseOverlay from "@/components/NoiseOverlay";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-mont",
 });
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-code",
+});
+
+// Small index for search, the explorer and the stack panel
+const projectIndex = enhancedProjects.map(({ slug, title, type, technologies }) => ({
+  slug, title, type, tech: technologies,
+}));
 
 export const metadata = {
   metadataBase: new URL('https://kanishkumar.in'),
@@ -122,13 +129,9 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`${montserrat.variable} font-mont bg-black text-white selection:bg-blue-500/30`}>
+      <body className={`${montserrat.variable} ${jetbrainsMono.variable} font-mont bg-ide-bg text-ide-text selection:bg-[#264f78]`}>
         <NextTopLoader color="#3b82f6" showSpinner={false} />
-        <NoiseOverlay />
-        <CustomCursor />
-
-
-        <main>{children}</main>
+        <Shell projects={projectIndex}>{children}</Shell>
 
 
         {/* Google Analytics - lazyOnload keeps it off the critical path (loads during browser idle, after the page is interactive) */}
