@@ -68,9 +68,8 @@ export function generatePageMetadata({ title, description, path }) {
 // Generate metadata for project pages
 export function generateProjectMetadata(project) {
   const title = `${project.title}: ${project.type}`;
-  const description = project.summary.length > 160 
-    ? project.summary.substring(0, 157) + "..."
-    : project.summary;
+  const text = project.description || project.summary;
+  const description = text.length > 160 ? text.substring(0, 157) + "..." : text;
   
   return {
     title,
@@ -163,13 +162,6 @@ export function getCategoryPath(category) {
     "custom-websites": "custom-website-development",
   };
   return categoryPages[category] ? `/projects/${categoryPages[category]}` : null;
-}
-
-export function generateSlug(title) {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
 }
 
 // Structured data generators

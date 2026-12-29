@@ -1,22 +1,15 @@
-import { projects } from '@/data/projects';
+import { leadProjects } from '@/data/lead';
 import { selectedProjects } from '@/data/selected';
-import { generateSlug } from './metadata';
 
-// Earlier work keeps its own pages, so existing links and search results still work
-export const earlierProjects = projects.map((project) => ({
-  ...project,
-  slug: generateSlug(project.title),
-  earlier: true,
-}));
+export const allProjects = [...leadProjects, ...selectedProjects];
 
-export const enhancedProjects = [...selectedProjects, ...earlierProjects];
-
+// A project can also appear under other services it is an example of
 export function getProjectsByCategory(category) {
-  return enhancedProjects.filter((project) => project.category === category);
+  return allProjects.filter((project) => project.category === category || project.also?.includes(category));
 }
 
 export function getProjectBySlug(slug) {
-  return enhancedProjects.find((project) => project.slug === slug);
+  return allProjects.find((project) => project.slug === slug);
 }
 
 export function getAllCategories() {
@@ -29,5 +22,5 @@ export function getAllCategories() {
 }
 
 export function getAllProjectSlugs() {
-  return enhancedProjects.map((project) => project.slug);
+  return allProjects.map((project) => project.slug);
 }

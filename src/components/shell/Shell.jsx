@@ -6,7 +6,7 @@ import {
   Boxes, CalendarDays, Files, Folder as FolderIcon, FolderOpen, GitBranch,
   Github, Menu, Palette, Search, TerminalSquare, X,
 } from "lucide-react";
-import { featuredWork, profile, stack, timeline } from "@/data/site";
+import { profile, stack, timeline } from "@/data/site";
 import { files, serviceFiles, fileForPath, isPage } from "./routes";
 import CommandPalette from "./CommandPalette";
 import FileIcon from "./FileIcon";
@@ -80,8 +80,7 @@ function ExplorerPanel({ projects, pathname, onNavigate }) {
           <FileLink key={f.path} file={f} active={f.path === pathname} onNavigate={onNavigate} />
         ))}
         <Folder name="services" items={serviceFiles} pathname={pathname} onNavigate={onNavigate} defaultOpen />
-        <Folder name="projects" items={toFiles(projects.filter((p) => !p.earlier))} pathname={pathname} onNavigate={onNavigate} />
-        <Folder name="earlier-work" items={toFiles(projects.filter((p) => p.earlier))} pathname={pathname} onNavigate={onNavigate} />
+        <Folder name="projects" items={toFiles(projects)} pathname={pathname} onNavigate={onNavigate} />
       </ul>
     </nav>
   );
@@ -321,8 +320,7 @@ export default function Shell({ projects, children }) {
   const commands = useMemo(() => [
     ...files.map((f) => ({ label: f.label, note: f.name, href: f.path })),
     ...serviceFiles.map((f) => ({ label: f.label, note: "service", href: f.path })),
-    ...projects.map((p) => ({ label: p.title, note: "project", href: `/projects/${p.slug}`, keywords: p.tech.join(" ") })),
-    ...featuredWork.map((w) => ({ label: `${w.name} case study`, note: "zlaark.com", href: w.caseStudy, keywords: `${w.kind} ${w.stack.join(" ")}` })),
+    ...projects.map((p) => ({ label: p.title, note: "project", href: `/projects/${p.slug}`, keywords: `${p.type} ${p.tech.join(" ")}` })),
     { label: "Theme: Amritsar time", note: "theme", run: () => setTheme(AUTO) },
     ...THEMES.map((t) => ({ label: `Theme: ${t.name}`, note: "theme", run: () => setTheme(t.id) })),
     { label: "Open terminal", note: "Ctrl+`", run: () => setTerminalOpen(true) },

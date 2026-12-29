@@ -16,6 +16,7 @@ export const profile = {
 export const featuredWork = [
   {
     name: "Velotra",
+    slug: "velotra",
     image: "/images/projects/velotra.webp",
     kind: "AI studio",
     year: "2026",
@@ -27,6 +28,7 @@ export const featuredWork = [
   },
   {
     name: "HR Book",
+    slug: "hr-book",
     image: "/images/projects/hr-book.webp",
     kind: "HR and payroll SaaS",
     year: "2026",
@@ -38,6 +40,7 @@ export const featuredWork = [
   },
   {
     name: "Firstrank",
+    slug: "firstrank",
     image: "/images/projects/firstrank.webp",
     kind: "School platform",
     year: "2026",
@@ -49,6 +52,7 @@ export const featuredWork = [
   },
   {
     name: "Mending Mind",
+    slug: "mending-mind",
     image: "/images/projects/mending-mind.webp",
     kind: "Mental health platform",
     year: "2025",

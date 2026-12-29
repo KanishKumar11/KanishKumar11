@@ -1,6 +1,6 @@
 import Shell from "@/components/shell/Shell";
 import { themeScript } from "@/components/shell/theme";
-import { enhancedProjects } from "@/lib/projects-seo";
+import { allProjects } from "@/lib/projects-seo";
 import "../styles/globals.css";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
@@ -17,8 +17,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 // Small index for search, the explorer and the stack panel
-const projectIndex = enhancedProjects.map(({ slug, title, type, technologies, earlier = false }) => ({
-  slug, title, type, earlier, tech: technologies,
+const projectIndex = allProjects.map(({ slug, title, type, technologies }) => ({
+  slug, title, type, tech: technologies,
 }));
 
 export const metadata = {

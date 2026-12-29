@@ -4,7 +4,7 @@ import { engineering, featuredWork } from "@/data/site";
 import { Tech, TextLink } from "./ui";
 
 // Steps left to right on wide screens, top to bottom on phones. "*" marks the step that solves the problem.
-function Flow({ steps }) {
+export function Flow({ steps }) {
   return (
     <ol className="flex items-center gap-2 rounded-2xl border border-ide-line bg-ide-card p-6 md:flex-col md:p-5">
       {steps.map((entries, i) => (
@@ -51,7 +51,7 @@ export default function Engineering() {
                 <Tech items={work.stack} />
               </div>
               <p className="flex shrink-0 gap-6 text-sm font-medium">
-                <TextLink href={work.caseStudy}>{work.name} case study</TextLink>
+                <TextLink href={`/projects/${work.slug}`}>How {work.name} was built</TextLink>
                 <TextLink href={work.live}>{work.live.replace("https://", "")}</TextLink>
               </p>
             </div>

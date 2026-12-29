@@ -62,7 +62,7 @@ export default function AboutPage() {
           <ul className="divide-y divide-ide-line border-y border-ide-line">
             {led.map((w) => (
               <li key={w.name} className="grid grid-cols-[1fr_1.2fr_1.6fr] items-baseline gap-6 py-4 lg:grid-cols-1 lg:gap-1">
-                <span className="text-lg font-semibold"><TextLink href={w.caseStudy}>{w.name}</TextLink></span>
+                <span className="text-lg font-semibold"><TextLink href={`/projects/${w.slug}`}>{w.name}</TextLink></span>
                 <span className="text-ide-strong">{w.kind}, {w.year}</span>
                 <span className="text-sm">{w.scale}</span>
               </li>
