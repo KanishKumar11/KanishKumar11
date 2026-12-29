@@ -16,7 +16,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        mont: ["var(--font-mont)", ...fontFamily.sans],
+        mont: ["var(--font-body)", ...fontFamily.sans],
         code: ["var(--font-code)", ...fontFamily.mono],
       },
       backgroundImage: {
@@ -52,6 +52,7 @@ module.exports = {
         ide: {
           bg: "var(--ide-bg)",
           panel: "var(--ide-panel)",
+          card: "var(--ide-card)",
           tab: "var(--ide-tab)",
           bar: "var(--ide-bar)",
           line: "var(--ide-line)",
@@ -132,13 +133,14 @@ module.exports = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      // Max-width breakpoints, widest first so smaller screens win
       screens: {
-        xs: { max: "479px" },
-        sm: { max: "639px" },
-        md: { max: "767px" },
-        lg: { max: "1023px" },
-        xl: { max: "1279px" },
         "2xl": { max: "1535px" },
+        xl: { max: "1279px" },
+        lg: { max: "1023px" },
+        md: { max: "767px" },
+        sm: { max: "639px" },
+        xs: { max: "479px" },
       },
     },
   },

@@ -19,7 +19,7 @@ export default function ProjectBrowser({ projects }) {
             type="button"
             aria-pressed={filter === id}
             onClick={() => setFilter(id)}
-            className={`rounded px-3 py-1.5 text-sm md:py-2.5 ${filter === id ? "bg-ide-button text-ide-strong" : "bg-ide-panel text-ide-text hover:bg-ide-hover"}`}
+            className={`rounded-full px-4 py-1.5 text-sm md:py-2.5 ${filter === id ? "bg-ide-button text-ide-onAccent" : "bg-ide-card text-ide-text hover:bg-ide-hover"}`}
           >
             {label}
           </button>

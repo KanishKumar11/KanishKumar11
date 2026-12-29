@@ -19,10 +19,8 @@ const lines = [
 // Types itself in once with CSS. The text is always in the page.
 export default function HeroCode() {
   return (
-    <div className="relative">
-      <div aria-hidden="true" className="absolute -bottom-3 -right-3 left-6 top-6 rounded-xl bg-ide-coral md:-right-2" />
-      <figure className="relative overflow-hidden rounded-xl border border-ide-line bg-ide-panel shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-ide-line bg-ide-tab px-4 py-3">
+    <figure className="island overflow-hidden">
+        <div className="flex items-center gap-3 border-b border-ide-line px-4 py-3">
           <Image src="/KanishKumar.webp" alt="Kanish Kumar" width={96} height={96} priority className="h-12 w-12 rounded-lg object-cover" />
           <figcaption>
             <span className="block text-sm font-semibold text-ide-strong">Kanish Kumar</span>
@@ -42,7 +40,6 @@ export default function HeroCode() {
             ))}
           </code>
         </pre>
-      </figure>
-    </div>
+    </figure>
   );
 }

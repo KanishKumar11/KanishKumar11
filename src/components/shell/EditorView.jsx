@@ -22,7 +22,7 @@ export default function EditorView({ file, source, children }) {
   const [view, setView] = useState("preview");
   return (
     <>
-      <div className="flex h-9 items-center justify-between border-b border-ide-line px-6 md:hidden">
+      <div className="flex h-9 items-center justify-between shrink-0 border-b border-ide-line bg-ide-bg px-6 md:hidden">
         <span className="font-code text-xs text-ide-muted">portfolio / {file}</span>
         <div role="group" aria-label="View" className="flex gap-1">
           {["preview", "source"].map((v) => (
@@ -38,9 +38,9 @@ export default function EditorView({ file, source, children }) {
           ))}
         </div>
       </div>
-      <div hidden={view !== "preview"}>{children}</div>
+      <div className={view === "preview" ? "flex flex-1 flex-col" : "hidden"}>{children}</div>
       {view === "source" && (
-        <pre className="overflow-x-auto py-4 font-code text-[13px] leading-6 text-ide-text">
+        <pre className="flex-1 overflow-x-auto bg-ide-bg py-4 font-code text-[13px] leading-6 text-ide-text">
           <code>
             {source.split("\n").map((line, i) => (
               <span key={i} className="flex">

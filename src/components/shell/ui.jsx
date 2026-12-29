@@ -2,21 +2,25 @@ import Link from "next/link";
 import Image from "next/image";
 
 export function Page({ children }) {
-  return <div className="mx-auto max-w-5xl px-10 py-14 lg:px-8 md:px-5 md:py-10">{children}</div>;
+  return (
+    <div className="flex-1 bg-ide-bg">
+      <div className="mx-auto max-w-5xl px-10 py-14 lg:px-8 md:px-5 md:py-10">{children}</div>
+    </div>
+  );
 }
 
 export function PageHeader({ title, children }) {
   return (
     <header className="mb-12 md:mb-9">
-      <h1 className="text-4xl font-bold tracking-tight text-ide-strong md:text-3xl">{title}</h1>
+      <h1 className="text-5xl font-bold leading-tight tracking-tight text-ide-strong md:text-4xl">{title}</h1>
       {children && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ide-text md:text-base">{children}</p>}
     </header>
   );
 }
 
-export function Section({ title, action, children }) {
+export function Section({ title, action, first, children }) {
   return (
-    <section className="mt-20 md:mt-14">
+    <section className={first ? undefined : "mt-20 md:mt-14"}>
       <div className="mb-7 flex items-baseline justify-between gap-4">
         <h2 className="text-2xl font-bold tracking-tight text-ide-strong md:text-xl">{title}</h2>
         {action}
@@ -32,7 +36,7 @@ export function ButtonLink({ href, secondary, children }) {
     <Link
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex items-center justify-center rounded px-5 py-3 text-sm font-semibold ${secondary
+      className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold ${secondary
         ? "border border-ide-control text-ide-strong hover:bg-ide-hover"
         : "bg-ide-button text-ide-onAccent hover:bg-ide-buttonHover"}`}
     >
@@ -56,7 +60,7 @@ export function Tech({ items }) {
 
 export function ProjectCard({ project, priority = false }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-ide-line bg-ide-panel focus-within:border-ide-accent hover:border-ide-control">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ide-line bg-ide-card focus-within:border-ide-accent hover:border-ide-control">
       <div className="relative aspect-video overflow-hidden bg-ide-bar">
         <Image
           src={project.img}
@@ -83,7 +87,7 @@ export function ProjectCard({ project, priority = false }) {
 
 export function Quote({ item }) {
   return (
-    <figure className="flex h-full flex-col justify-between rounded-lg border border-ide-line bg-ide-panel p-6">
+    <figure className="flex h-full flex-col justify-between rounded-2xl border border-ide-line bg-ide-card p-6">
       <blockquote className="leading-relaxed text-ide-text">“{item.quote}”</blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
         <Image src={item.logo} alt="" width={40} height={40} unoptimized={item.logo.endsWith(".svg")} className="h-10 w-10 rounded bg-ide-bar object-contain p-1" />
@@ -98,7 +102,7 @@ export function Quote({ item }) {
 
 export function CallToAction({ title, children }) {
   return (
-    <section className="mt-20 rounded-lg border border-ide-line bg-ide-panel p-8 md:mt-14 md:p-6">
+    <section className="mt-20 rounded-2xl border border-ide-line bg-ide-card p-8 md:mt-14 md:p-6">
       <h2 className="text-2xl font-bold tracking-tight text-ide-strong md:text-xl">{title}</h2>
       <p className="mb-6 mt-3 max-w-xl leading-relaxed">{children}</p>
       <div className="flex flex-wrap gap-3">

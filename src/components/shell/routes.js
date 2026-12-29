@@ -17,6 +17,8 @@ export const serviceFiles = [
 
 const byPath = Object.fromEntries([...files, ...serviceFiles].map((f) => [f.path, f]));
 
+export const isPage = (path) => path in byPath;
+
 export function fileForPath(path) {
   if (byPath[path]) return byPath[path];
   const name = path.split("/").filter(Boolean).pop() || "untitled";

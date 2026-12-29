@@ -2,14 +2,15 @@ import Image from "next/image";
 import { featuredWork } from "@/data/site";
 import { Tech, TextLink } from "./ui";
 
-const MATS = ["bg-ide-coral", "bg-ide-sky", "bg-ide-amber", "bg-ide-mint"];
+// Each product sits in its own landscape
+const SCENES = ["dusk", "dawn", "monsoon", "aurora"];
 
 export default function FeaturedWork() {
   return (
     <div className="grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-1 md:gap-y-12">
       {featuredWork.map((w, i) => (
         <article key={w.name} className="group">
-          <a href={w.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${w.name}`} className={`block overflow-hidden rounded-xl px-7 pt-7 md:px-5 md:pt-5 ${MATS[i % MATS.length]}`}>
+          <a href={w.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${w.name}`} style={{ backgroundImage: `url(/scenes/${SCENES[i % SCENES.length]}-card.webp)` }} className="block overflow-hidden rounded-2xl bg-cover bg-center px-8 pt-10 md:px-5 md:pt-7">
             <Image
               src={w.image}
               alt={`${w.name} homepage`}
@@ -19,7 +20,7 @@ export default function FeaturedWork() {
               className="translate-y-2 rounded-t-lg shadow-2xl transition-transform duration-300 ease-out group-hover:translate-y-0"
             />
           </a>
-          <div className="mt-5 flex items-baseline justify-between gap-4">
+          <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-xl font-bold text-ide-strong">{w.name}</h3>
             <p className="text-sm text-ide-muted">{w.kind}, {w.year}</p>
           </div>

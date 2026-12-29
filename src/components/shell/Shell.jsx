@@ -1,13 +1,13 @@
 "use client";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Boxes, CalendarDays, Files, Folder as FolderIcon, FolderOpen, GitBranch,
-  Github, Menu, Palette, Search, SquareTerminal, X,
+  Github, Menu, Palette, Search, TerminalSquare, X,
 } from "lucide-react";
 import { profile, stack, timeline } from "@/data/site";
-import { files, serviceFiles, fileForPath } from "./routes";
+import { files, serviceFiles, fileForPath, isPage } from "./routes";
 import CommandPalette from "./CommandPalette";
 import FileIcon from "./FileIcon";
 import Logo from "./Logo";
@@ -32,10 +32,10 @@ function FileLink({ file, active, onNavigate, depth = 0 }) {
         href={file.path}
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
-        style={{ paddingLeft: 24 + depth * 14 }}
-        className={`flex items-center gap-2 py-1.5 pr-3 text-[13px] border-l-2 md:py-2.5 ${active
-          ? "bg-ide-selected text-ide-strong border-ide-accent"
-          : "text-ide-muted border-transparent hover:bg-ide-hover hover:text-ide-strong"}`}
+        style={{ paddingLeft: 12 + depth * 16 }}
+        className={`flex items-center gap-2 py-1.5 pr-3 text-[13px] mx-1.5 rounded-lg md:py-2.5 ${active
+          ? "bg-ide-selected text-ide-strong"
+          : "text-ide-muted hover:bg-ide-hover hover:text-ide-strong"}`}
       >
         <FileIcon name={file.name} />
         <span className="truncate">{file.name}</span>
@@ -55,7 +55,7 @@ function Folder({ name, items, pathname, onNavigate, defaultOpen }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-2 py-1.5 pl-[26px] pr-3 text-[13px] text-ide-text hover:bg-ide-hover md:py-2.5"
+        className="mx-1.5 flex w-[calc(100%-12px)] items-center gap-2 rounded-lg py-1.5 pl-3 pr-3 text-[13px] text-ide-text hover:bg-ide-hover md:py-2.5"
       >
         <Icon size={15} className="shrink-0 text-ide-amber" aria-hidden="true" /> {name}
       </button>
@@ -104,7 +104,7 @@ function SearchPanel({ projects, query, setQuery, onNavigate }) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search pages and projects"
-        className="w-full bg-ide-input border border-ide-line px-2 py-1.5 text-[13px] text-ide-strong placeholder:text-ide-muted md:py-2.5 md:text-base"
+        className="w-full rounded-lg bg-ide-input border border-ide-line px-3 py-1.5 text-[13px] text-ide-strong placeholder:text-ide-muted md:py-2.5 md:text-base"
       />
       <p role="status" className="py-2 text-xs text-ide-muted">
         {q ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Try a technology, such as React Native."}
@@ -112,7 +112,7 @@ function SearchPanel({ projects, query, setQuery, onNavigate }) {
       <ul>
         {results.map((r) => (
           <li key={r.path}>
-            <Link href={r.path} onClick={onNavigate} className="block px-2 py-1.5 hover:bg-ide-hover">
+            <Link href={r.path} onClick={onNavigate} className="block rounded-lg px-2 py-1.5 hover:bg-ide-hover">
               <span className="block text-[13px] text-ide-strong">{r.title}</span>
               <span className="block truncate text-xs text-ide-muted">{r.note}</span>
             </Link>
@@ -166,19 +166,17 @@ function StackPanel({ projects, onPick }) {
 
 function ThemesPanel({ theme, onTheme }) {
   return (
-    <div role="group" aria-label="Colour theme" className="space-y-2 px-3">
+    <div role="group" aria-label="Colour theme" className="space-y-3 px-3 pt-1">
       {THEMES.map((t) => (
         <button
           key={t.id}
           type="button"
           aria-pressed={theme === t.id}
           onClick={() => onTheme(t.id)}
-          className={`flex w-full items-center justify-between rounded-md border px-3 py-2.5 text-left text-[13px] text-ide-strong ${theme === t.id ? "border-ide-coral bg-ide-selected" : "border-ide-line hover:bg-ide-hover"}`}
+          style={{ backgroundImage: `url(/scenes/${t.id}-card.webp)` }}
+          className={`flex h-24 w-full items-end rounded-xl bg-cover bg-center p-2 outline-offset-2 ${theme === t.id ? "outline outline-2 outline-ide-accent" : "hover:brightness-110"}`}
         >
-          {t.name}
-          <span aria-hidden="true" className="flex overflow-hidden rounded border border-ide-control">
-            {t.swatch.map((c) => <span key={c} className="h-5 w-4" style={{ background: c }} />)}
-          </span>
+          <span className="rounded-md bg-black/60 px-2 py-0.5 text-[13px] font-medium text-white">{t.name}</span>
         </button>
       ))}
     </div>
@@ -208,10 +206,39 @@ export default function Shell({ projects, children }) {
   const [theme, setThemeState] = useState(DEFAULT_THEME);
   const [navigated, setNavigated] = useState(false);
   const [query, setQuery] = useState("");
-  const [tabs, setTabs] = useState([pathname]);
+  // The prerendered 404 page doesn't know its address, so unknown paths get their tab after load
+  const known = isPage(pathname) || projects.some((p) => pathname === `/projects/${p.slug}`);
+  const [tabs, setTabs] = useState(known ? [pathname] : []);
+  const scrollRef = useRef(null);
+  const scrollTops = useRef({});
+  const shownPath = useRef(pathname);
+  const poppedTo = useRef(null);
   const restored = useRef(false);
   const menuRef = useRef(null);
   const firstPath = useRef(pathname);
+
+  // On desktop the editor pane scrolls, not the page: start at the top, or where you left off when going back
+  useEffect(() => {
+    const onPop = () => { poppedTo.current = location.pathname; };
+    const onKey = (e) => {
+      const pane = scrollRef.current;
+      if (document.activeElement !== document.body || e.ctrlKey || e.metaKey || e.altKey || pane.scrollHeight <= pane.clientHeight) return;
+      const step = {
+        ArrowDown: 60, ArrowUp: -60, PageDown: pane.clientHeight * 0.9, PageUp: -pane.clientHeight * 0.9,
+        " ": pane.clientHeight * (e.shiftKey ? -0.9 : 0.9), Home: -pane.scrollHeight, End: pane.scrollHeight,
+      }[e.key];
+      if (step) { e.preventDefault(); pane.scrollBy({ top: step }); }
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("popstate", onPop); window.removeEventListener("keydown", onKey); };
+  }, []);
+  useLayoutEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    scrollRef.current.scrollTop = poppedTo.current === pathname ? scrollTops.current[pathname] || 0 : 0;
+    poppedTo.current = null;
+  }, [pathname]);
 
   useEffect(() => { setThemeState(readTheme()); }, []);
   useEffect(() => { if (pathname !== firstPath.current) setNavigated(true); }, [pathname]);
@@ -289,16 +316,17 @@ export default function Shell({ projects, children }) {
   const active = PANELS.find((p) => p.id === panel);
 
   return (
-    <div className="min-h-screen bg-ide-bg text-ide-text">
+    <div className="fixed inset-0 flex flex-col gap-2.5 p-3 text-ide-text md:static md:block md:p-0">
+      <div aria-hidden="true" className="scene" />
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-ide-button focus:px-4 focus:py-2 focus:text-ide-onAccent">
         Skip to content
       </a>
 
       {/* Mobile header */}
-      <header className="sticky top-0 z-30 hidden h-14 items-center justify-between border-b border-ide-line bg-ide-panel px-4 md:flex">
+      <header className="sticky top-0 z-30 hidden h-14 items-center justify-between island !rounded-none !border-x-0 !border-t-0 px-4 md:flex">
         <Link href="/" className="flex items-center gap-2.5 font-semibold text-ide-strong"><Logo size={30} /> Kanish Kumar</Link>
         <div className="flex items-center gap-1">
-          <Link href="/book-a-call" className="rounded bg-ide-button px-3 py-2 text-sm font-medium text-ide-onAccent">Book a call</Link>
+          <Link href="/book-a-call" className="rounded-full bg-ide-button px-4 py-2 text-sm font-medium text-ide-onAccent">Book a call</Link>
           <button type="button" aria-label="Open menu" onClick={() => setMenuOpen(true)} className="p-3 text-ide-strong">
             <Menu size={20} />
           </button>
@@ -310,7 +338,7 @@ export default function Shell({ projects, children }) {
         aria-label="Menu"
         onClose={closeMenu}
         onClick={(e) => { if (e.target === e.currentTarget) closeMenu(); }}
-        className="m-0 ml-auto h-full max-h-none w-72 max-w-[85vw] bg-ide-panel p-0 text-ide-text backdrop:bg-black/60"
+        className="m-0 ml-auto h-full max-h-none w-72 island max-w-[85vw] !rounded-r-none p-0 text-ide-text backdrop:bg-black/50"
       >
         <div className="flex min-h-full flex-col">
           <div className="flex items-center justify-between py-1 pl-4 pr-2">
@@ -320,7 +348,7 @@ export default function Shell({ projects, children }) {
           <button
             type="button"
             onClick={() => { setMenuOpen(false); setPaletteOpen(true); }}
-            className="mx-4 mb-3 flex items-center gap-2 border border-ide-line bg-ide-input px-3 py-2.5 text-left text-sm text-ide-muted"
+            className="mx-4 mb-3 flex items-center gap-2 rounded-lg border border-ide-line bg-ide-input px-3 py-2.5 text-left text-sm text-ide-muted"
           >
             <Search size={16} aria-hidden="true" /> Search
           </button>
@@ -330,11 +358,11 @@ export default function Shell({ projects, children }) {
         </div>
       </dialog>
 
-      <div className="flex">
+      <div className="flex min-h-0 flex-1 gap-2.5 md:block">
         {/* Activity bar and side panel */}
-        <aside className="sticky top-0 flex h-[calc(100vh-24px)] shrink-0 self-start md:hidden">
-          <div role="group" aria-label="Side panels" className="flex w-[52px] flex-col bg-ide-bar">
-            <Link href="/" aria-label="Home" className="flex h-[52px] items-center justify-center"><Logo size={30} /></Link>
+        <aside className="flex shrink-0 gap-2.5 md:hidden">
+          <div role="group" aria-label="Side panels" className="island flex w-14 flex-col items-center gap-1.5 py-2.5">
+            <Link href="/" aria-label="Home" className="mb-2 flex items-center justify-center"><Logo size={34} /></Link>
             {PANELS.map(({ id, label, icon: Icon }) => {
               const on = panel === id && panelOpen;
               return (
@@ -345,15 +373,15 @@ export default function Shell({ projects, children }) {
                   aria-label={label}
                   aria-pressed={on}
                   onClick={() => togglePanel(id)}
-                  className={`flex h-12 items-center justify-center border-l-2 ${on ? "border-ide-coral text-ide-coral" : "border-transparent text-ide-muted hover:text-ide-strong"}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl ${on ? "bg-ide-selected text-ide-accent" : "text-ide-muted hover:bg-ide-hover hover:text-ide-strong"}`}
                 >
-                  <Icon size={22} strokeWidth={1.5} />
+                  <Icon size={20} strokeWidth={1.5} />
                 </button>
               );
             })}
           </div>
           {panelOpen && (
-            <div className="custom-scrollbar w-60 overflow-y-auto border-r border-ide-line bg-ide-panel pb-6">
+            <div className="island custom-scrollbar w-60 overflow-y-auto pb-6">
               <h2 className="px-4 py-3 text-xs font-medium text-ide-muted">{active.label}</h2>
               {panel === "explorer" && <ExplorerPanel projects={projects} pathname={pathname} />}
               {panel === "search" && <SearchPanel projects={projects} query={query} setQuery={setQuery} />}
@@ -364,14 +392,15 @@ export default function Shell({ projects, children }) {
           )}
         </aside>
 
-        <div className="min-w-0 flex-1 pb-6 md:pb-0">
+        <div className="flex min-w-0 flex-1 flex-col gap-2.5 md:block">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-ide-line shadow-2xl md:block md:overflow-visible md:rounded-none md:border-0 md:shadow-none">
           {/* Open tabs */}
-          <nav aria-label="Open tabs" className="sticky top-0 z-20 flex h-9 overflow-x-auto bg-ide-panel md:hidden">
+          <nav aria-label="Open tabs" className="flex shrink-0 gap-1 overflow-x-auto bg-ide-bg p-1.5 md:hidden">
             {tabs.map((path) => {
               const file = fileForPath(path);
               const current = path === pathname;
               return (
-                <div key={path} className={`group flex shrink-0 items-center border-r border-t-2 border-r-ide-bg ${current ? "border-t-ide-coral bg-ide-bg text-ide-strong" : "border-t-transparent bg-ide-tab text-ide-muted"}`}>
+                <div key={path} className={`group flex shrink-0 items-center rounded-lg ${current ? "bg-ide-selected text-ide-strong" : "text-ide-muted hover:bg-ide-hover"}`}>
                   <Link href={path} aria-current={current ? "page" : undefined} className="flex items-center gap-2 py-1.5 pl-3 text-[13px]">
                     <FileIcon name={file.name} size={14} />
                     <span className="max-w-[160px] truncate">{file.name}</span>
@@ -383,25 +412,32 @@ export default function Shell({ projects, children }) {
               );
             })}
           </nav>
-          <main id="content" tabIndex={-1} className="min-h-[calc(100vh-60px)] outline-none">
-            <div key={pathname} className={navigated ? "page-enter" : undefined}>{children}</div>
+          <main
+            id="content"
+            ref={scrollRef}
+            tabIndex={-1}
+            onScroll={(e) => { scrollTops.current[shownPath.current] = e.currentTarget.scrollTop; }}
+            className="custom-scrollbar min-h-0 flex-1 overflow-y-auto outline-none md:min-h-[calc(100vh-56px)] md:overflow-visible"
+          >
+            <div key={pathname} className={`flex min-h-full flex-col md:min-h-[calc(100vh-56px)] ${navigated ? "page-enter" : ""}`}>{children}</div>
           </main>
+          </div>
           {terminalOpen && <Terminal projects={projects} onClose={() => setTerminalOpen(false)} onTheme={setTheme} />}
         </div>
       </div>
 
       {/* Status bar */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 flex h-6 items-center justify-between bg-ide-status px-3 text-xs text-ide-onAccent md:hidden">
+      <footer className="island flex h-8 shrink-0 items-center justify-between px-4 text-xs text-ide-text md:hidden">
         <div className="flex items-center gap-4">
-          <span className="font-semibold">Taking on new projects</span>
+          <span className="flex items-center gap-2 font-medium text-ide-strong"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-ide-mint" /> Taking on new projects</span>
           <LocalTime />
         </div>
         <div className="flex items-center gap-4">
           <button type="button" aria-pressed={terminalOpen} onClick={() => setTerminalOpen((v) => !v)} className="flex items-center gap-1 hover:underline">
-            <SquareTerminal size={12} aria-hidden="true" /> Terminal
+            <TerminalSquare size={12} aria-hidden="true" /> Terminal
           </button>
           <button type="button" onClick={() => setPaletteOpen(true)} className="hover:underline">Ctrl+K to search</button>
-          <Link href="/book-a-call" className="flex items-center gap-1 font-semibold hover:underline">
+          <Link href="/book-a-call" className="flex items-center gap-1 font-medium text-ide-accent hover:underline">
             <CalendarDays size={12} aria-hidden="true" /> Book a call
           </Link>
         </div>

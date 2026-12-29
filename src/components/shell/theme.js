@@ -1,9 +1,9 @@
-// Colours for each theme live in globals.css under [data-theme]
+// Each theme pairs a landscape in public/scenes with colours in globals.css
 export const THEMES = [
-  { id: "deep-sea", name: "Deep Sea", swatch: ["#0d1b22", "#ff7d68", "#ffc94d", "#62e3b4"] },
-  { id: "grape", name: "Grape", swatch: ["#1d1429", "#ff79b8", "#ffb454", "#7fd8ff"] },
-  { id: "dark-plus", name: "Dark+", swatch: ["#1e1e1e", "#007acc", "#dcdcaa", "#4ec9b0"] },
-  { id: "daylight", name: "Daylight", swatch: ["#fffdf8", "#d8432b", "#b26a00", "#0b7d5a"] },
+  { id: "dusk", name: "Dusk" },
+  { id: "aurora", name: "Aurora" },
+  { id: "monsoon", name: "Monsoon" },
+  { id: "dawn", name: "Dawn" },
 ];
 
 export const DEFAULT_THEME = THEMES[0].id;
@@ -13,7 +13,11 @@ export function readTheme() {
 }
 
 export function applyTheme(id) {
-  document.documentElement.dataset.theme = id;
+  const apply = () => { document.documentElement.dataset.theme = id; };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Fade from one landscape to the next where the browser can
+  if (document.startViewTransition && !still) document.startViewTransition(apply);
+  else apply();
   try { localStorage.setItem("theme", id); } catch {}
 }
 

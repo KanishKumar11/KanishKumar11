@@ -59,7 +59,7 @@ export default function AboutPage() {
 
         <Section title="What I work with">
           <ul className="flex flex-wrap gap-2">
-            {stack.map((s) => <li key={s} className="rounded bg-ide-panel px-3 py-1.5 font-code text-sm">{s}</li>)}
+            {stack.map((s) => <li key={s} className="rounded-full bg-ide-card px-3 py-1.5 font-code text-sm">{s}</li>)}
           </ul>
         </Section>
 

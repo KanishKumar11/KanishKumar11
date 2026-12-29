@@ -113,7 +113,7 @@ export const clients = [
 
 export const timeline = [
   { period: "Jan 2025 - Present", role: "Founder", company: "Zlaark", text: "Started a product studio for web, mobile and AI products. I lead every project." },
-  { period: "July 2024 - Present", role: "Junior Full Stack Developer", company: "Sow Tech", text: "Building complex web applications, with a focus on performance and state management." },
+  { period: "July 2024 - Jan 2025", role: "Junior Full Stack Developer", company: "Sow Tech", text: "Built complex web applications, with a focus on performance and state management." },
   { period: "Jan 2024 - July 2024", role: "Full Stack Web Developer Intern", company: "Sow Tech", text: "Built full-stack applications with React, Next.js, Tailwind CSS, MongoDB and Zustand." },
   { period: "May 2023 - June 2023", role: "Front-end Web Developer Intern", company: "SuperBeta", text: "Turned wireframes into responsive interfaces and improved site performance." },
   { period: "Feb 2022 - Oct 2022", role: "WordPress Developer", company: "Glaark", text: "Built complete WordPress websites and improved their SEO." },

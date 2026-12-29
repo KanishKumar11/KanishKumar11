@@ -47,7 +47,7 @@ export default function CommandPalette({ open, onClose, commands }) {
       aria-label="Search pages, projects and actions"
       onClose={onClose}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-      className="mx-auto mb-0 mt-16 w-[36rem] max-w-[92vw] border border-ide-line bg-ide-panel p-0 text-ide-text shadow-2xl backdrop:bg-black/50"
+      className="mx-auto mb-0 mt-16 w-[36rem] max-w-[92vw] island overflow-hidden p-0 text-ide-text backdrop:bg-black/40"
     >
       <div className="p-2">
         <input
@@ -62,7 +62,7 @@ export default function CommandPalette({ open, onClose, commands }) {
           onChange={(e) => { setQuery(e.target.value); setIndex(0); }}
           onKeyDown={onKeyDown}
           placeholder="Search pages, projects and actions"
-          className="w-full border border-ide-accent bg-ide-input px-3 py-2 text-base text-ide-strong placeholder:text-ide-muted focus:outline-none"
+          className="w-full rounded-lg border border-ide-control bg-ide-input px-3 py-2.5 text-base text-ide-strong placeholder:text-ide-muted focus:outline-none"
         />
       </div>
       <ul ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="custom-scrollbar max-h-[50vh] overflow-y-auto pb-2">

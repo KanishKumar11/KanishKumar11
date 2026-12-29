@@ -2,13 +2,18 @@ import Shell from "@/components/shell/Shell";
 import { themeScript } from "@/components/shell/theme";
 import { enhancedProjects } from "@/lib/projects-seo";
 import "../styles/globals.css";
-import { JetBrains_Mono, Montserrat } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 
-const montserrat = Montserrat({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-mont",
+  variable: "--font-display",
+});
+
+const body = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-body",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -131,8 +136,8 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`${montserrat.variable} ${jetbrainsMono.variable} font-mont bg-ide-bg text-ide-text`}>
-        <NextTopLoader color="#ff7d68" showSpinner={false} />
+      <body className={`${display.variable} ${body.variable} ${jetbrainsMono.variable} font-mont bg-transparent text-ide-text`}>
+        <NextTopLoader color="var(--ide-button)" showSpinner={false} />
         <Shell projects={projectIndex}>{children}</Shell>
 
 

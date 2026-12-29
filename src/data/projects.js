@@ -6,7 +6,7 @@ export const projects = [
     summary:
       "Digital agency landing page crafted with premium aesthetics. Features immersive dark theme, smooth Framer Motion animations, and a luxury-focused design that showcases web development, mobile apps, and e-commerce services. Strategy • Design • Motion.",
     link: "https://zlaark.com",
-    type: "Featured Project",
+    type: "Agency website",
     img: "/images/projects/zlaark-agency.png",
     github: "",
     category: "web-applications",
@@ -19,7 +19,7 @@ export const projects = [
     summary:
       "India's homegrown professional networking alternative. A revolutionary platform built with React Native and Next.js, providing seamless networking experiences for professionals across India. Developed at Zlaark agency.",
     link: "https://gessure.in",
-    type: "Featured Project",
+    type: "Professional network",
     img: "/images/projects/gessure.png",
     github: "",
     category: "mobile-apps",
@@ -32,7 +32,7 @@ export const projects = [
     summary:
       "AI-powered quality assurance platform for call centers. Built with Next.js, Python, and AWS, it audits customer calls automatically, scores their quality, flags fatal errors, and surfaces training insights for agents. Developed at Zlaark agency.",
     link: "https://assureqai.com",
-    type: "Featured Project",
+    type: "AI call auditing",
     img: "/images/projects/assureqai.png",
     github: "",
     category: "ai-ml",
@@ -45,7 +45,7 @@ export const projects = [
     summary:
       "UnextDoor is an innovative AI-powered real-time language tutoring platform that combines mobile app development with advanced AI integration. The mobile app provided personalized language learning experiences using cutting-edge AI technology, with a WordPress landing page to present the product. The service is no longer running. This project demonstrates full-stack capabilities including mobile development with Expo/React Native, AI integration, and WordPress development.",
     link: "",
-    type: "Featured Project",
+    type: "AI language tutor",
     img: "/images/projects/unextdoor.png",
     github: "",
     category: "mobile-apps",
@@ -57,7 +57,7 @@ export const projects = [
     summary:
       "Zlaark Testimonials is a comprehensive SaaS platform that empowers freelancers and businesses to effortlessly collect, organize, and showcase authentic customer testimonials. Built with modern web technologies, it features customized testimonial boards, social sharing capabilities, and analytics dashboard. This platform demonstrates full-stack SaaS development skills with user authentication, data management, and scalable architecture.",
     link: "",
-    type: "Featured Project",
+    type: "SaaS platform",
     img: "/images/projects/zlaark.png",
     github: "",
     category: "web-applications",
@@ -69,7 +69,7 @@ export const projects = [
     summary:
       "Zlaark is an advanced expense management SaaS application built using Next.js and React. Leveraging ShadCN UI, the interface is clean, modern, and intuitive. Zod ensures robust form validation, providing a seamless user experience. The integration of React Query enables efficient data fetching, caching, and synchronization, ensuring the app remains responsive and reliable. Features include real-time expense tracking, analytics dashboard, and financial insights.",
     link: "" /* zlaark.kanishkumar.in has no valid HTTPS certificate */,
-    type: "Featured Project",
+    type: "Finance app",
     img: "/images/projects/project-8.png",
     github: "https://github.com/KanishKumar11/Zlaark-Expense-Manager/",
     category: "web-applications",
@@ -81,7 +81,7 @@ export const projects = [
     summary:
       "A custom-coded website for Hypeworx, a digital marketing agency. Built with modern web technologies, the site features a dynamic design, smooth animations, and responsive layouts. The project showcases advanced frontend development skills with custom animations, performance optimization, and mobile-first design approach.",
     link: "",
-    type: "Featured Project",
+    type: "Agency website",
     img: "/images/projects/hypeworx.png",
     github: "",
     category: "custom-websites",
@@ -93,7 +93,7 @@ export const projects = [
     summary:
       "This project showcases the integration of cutting-edge technologies to deliver a robust, scalable, and aesthetically pleasing e-commerce solution. Features both customer-facing store and comprehensive admin dashboard. Built with ReactJS, NextJS, Tailwind CSS, and Shadcn components. The backend leverages Prisma with MySQL for efficient data management. Demonstrates full-stack e-commerce development with dual frontend architecture.",
     link: "https://ecommerce-store-kanishkumar11.vercel.app/",
-    type: "Featured Project",
+    type: "Online store and admin",
     img: "/images/projects/project-7.webp",
     githubAdmin: "https://github.com/KanishKumar11/ecommerce-admin",
     githubStore: "https://github.com/KanishKumar11/ecommerce-store",

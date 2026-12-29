@@ -77,9 +77,9 @@ export default function Terminal({ projects, onClose, onTheme }) {
   };
 
   return (
-    <section aria-label="Terminal" className="sticky bottom-6 z-20 h-56 border-t border-ide-line bg-ide-bar md:hidden">
+    <section aria-label="Terminal" className="island h-56 shrink-0 overflow-hidden md:hidden">
       <div className="flex h-9 items-center justify-between px-4">
-        <h2 className="border-b-2 border-ide-coral py-1.5 text-xs font-medium text-ide-strong">Terminal</h2>
+        <h2 className="py-1.5 text-xs font-medium text-ide-strong">Terminal</h2>
         <button type="button" aria-label="Close terminal" onClick={onClose} className="rounded p-1 text-ide-muted hover:bg-ide-hover hover:text-ide-strong"><X size={15} /></button>
       </div>
       <div ref={logRef} onClick={() => inputRef.current?.focus()} className="custom-scrollbar h-[calc(100%-36px)] overflow-y-auto px-4 pb-3 font-code text-[13px] leading-6">

@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 
-const field = "mt-2 w-full rounded border border-ide-control bg-ide-input px-3 py-2.5 text-base text-ide-strong";
+const field = "mt-2 w-full rounded-lg border border-ide-control bg-ide-input px-3 py-2.5 text-base text-ide-strong";
 const EMPTY = { name: "", email: "", subject: "", message: "" };
 
 export default function ContactForm() {
@@ -41,7 +41,7 @@ export default function ContactForm() {
       <label className="block text-sm font-medium text-ide-strong">What are you building?
         <textarea className={field} name="message" rows={6} required value={form.message} onChange={change} />
       </label>
-      <button type="submit" disabled={state.status === "sending"} className="rounded bg-ide-button px-5 py-3 text-sm font-semibold text-ide-onAccent hover:bg-ide-buttonHover disabled:opacity-60">
+      <button type="submit" disabled={state.status === "sending"} className="rounded-full bg-ide-button px-5 py-3 text-sm font-semibold text-ide-onAccent hover:bg-ide-buttonHover disabled:opacity-60">
         Send message
       </button>
       <p role="status" className={state.status === "error" ? "text-ide-coral" : "text-ide-mint"}>{state.text}</p>
