@@ -97,7 +97,7 @@ const ProjectsClient = () => {
             </span>
           </div>
 
-          <TabsList className="w-max mx-auto mb-10 bg-orange-500 text-white rounded-lg
+          <TabsList className="w-max mx-auto mb-10 bg-orange-500 text-ide-strong rounded-lg
                                       md:grid md:grid-cols-6 lg:grid-cols-3
                                       flex flex-nowrap overflow-x-auto scrollbar-hide
                                       sm:flex-wrap sm:justify-center sm:overflow-visible
@@ -107,7 +107,7 @@ const ProjectsClient = () => {
                                       gap-3 sm:gap-2 md:gap-1 max:h-[100px] ">
             <TabsTrigger
               value="featured"
-              className="data-[state=active]:bg-amber-900 data-[state=active]:text-white
+              className="data-[state=active]:bg-amber-900 data-[state=active]:text-ide-strong
                           flex-shrink-0 whitespace-nowrap snap-start
                           px-6 py-4 sm:py-3 text-sm font-medium rounded-lg
                           md:px-3 md:py-2 md:text-xs md:rounded-md
@@ -120,7 +120,7 @@ const ProjectsClient = () => {
             </TabsTrigger>
             <TabsTrigger
               value="mobile-apps"
-              className="data-[state=active]:bg-amber-900 data-[state=active]:text-white
+              className="data-[state=active]:bg-amber-900 data-[state=active]:text-ide-strong
                           flex-shrink-0 whitespace-nowrap snap-start
                           px-6 py-4 sm:py-3 text-sm font-medium rounded-lg
                           md:px-3 md:py-2 md:text-xs md:rounded-md
@@ -133,7 +133,7 @@ const ProjectsClient = () => {
             </TabsTrigger>
             <TabsTrigger
               value="web-apps"
-              className="data-[state=active]:bg-amber-900 data-[state=active]:text-white
+              className="data-[state=active]:bg-amber-900 data-[state=active]:text-ide-strong
                           flex-shrink-0 whitespace-nowrap snap-start
                           px-6 py-4 sm:py-3 text-sm font-medium rounded-lg
                           md:px-3 md:py-2 md:text-xs md:rounded-md
@@ -146,7 +146,7 @@ const ProjectsClient = () => {
             </TabsTrigger>
             <TabsTrigger
               value="wordpress"
-              className="data-[state=active]:bg-amber-900 data-[state=active]:text-white
+              className="data-[state=active]:bg-amber-900 data-[state=active]:text-ide-strong
                           flex-shrink-0 whitespace-nowrap snap-start
                           px-6 py-4 sm:py-3 text-sm font-medium rounded-lg
                           md:px-3 md:py-2 md:text-xs md:rounded-md
@@ -159,7 +159,7 @@ const ProjectsClient = () => {
             </TabsTrigger>
             <TabsTrigger
               value="custom"
-              className="data-[state=active]:bg-amber-900 data-[state=active]:text-white
+              className="data-[state=active]:bg-amber-900 data-[state=active]:text-ide-strong
                           flex-shrink-0 whitespace-nowrap snap-start
                           px-6 py-4 sm:py-3 text-sm font-medium rounded-lg
                           md:px-3 md:py-2 md:text-xs md:rounded-md
@@ -172,7 +172,7 @@ const ProjectsClient = () => {
             </TabsTrigger>
             <TabsTrigger
               value="personal"
-              className="data-[state=active]:bg-amber-900 data-[state=active]:text-white
+              className="data-[state=active]:bg-amber-900 data-[state=active]:text-ide-strong
                           flex-shrink-0 whitespace-nowrap snap-start
                           px-6 py-4 sm:py-3 text-sm font-medium rounded-lg
                           md:px-3 md:py-2 md:text-xs md:rounded-md

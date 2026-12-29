@@ -100,9 +100,9 @@ export default async function ProjectPage(props) {
 
           <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 md:grid-cols-1 md:gap-y-1">
             <dt className="text-ide-muted">Type</dt>
-            <dd className="text-white md:mb-3">{project.type}</dd>
+            <dd className="text-ide-strong md:mb-3">{project.type}</dd>
             <dt className="text-ide-muted">Built with</dt>
-            <dd className="text-white">{project.technologies.join(', ')}</dd>
+            <dd className="text-ide-strong">{project.technologies.join(', ')}</dd>
           </dl>
 
           {story.map(([title, text]) => (

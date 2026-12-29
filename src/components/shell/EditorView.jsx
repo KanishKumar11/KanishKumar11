@@ -8,7 +8,7 @@ function highlight(line) {
   let last = 0;
   for (const m of line.matchAll(TOKEN)) {
     if (m.index > last) out.push(line.slice(last, m.index));
-    const color = m[2] ? "text-[#9cdcfe]" : m[1] ? "text-[#ce9178]" : m[5] ? "text-[#6a9955]" : "text-[#569cd6]";
+    const color = m[2] ? "text-ide-sky" : m[1] ? "text-ide-mint" : m[5] ? "text-ide-muted" : m[4] ? "text-ide-coral" : "text-ide-pink";
     out.push(<span key={m.index} className={color}>{m[1] || m[0]}</span>);
     if (m[2]) out.push(m[2]);
     last = m.index + m[0].length;
@@ -31,7 +31,7 @@ export default function EditorView({ file, source, children }) {
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={`rounded px-2 py-0.5 text-xs capitalize ${view === v ? "bg-ide-selected text-white" : "text-ide-muted hover:text-white"}`}
+              className={`rounded px-2 py-0.5 text-xs capitalize ${view === v ? "bg-ide-selected text-ide-strong" : "text-ide-muted hover:text-ide-strong"}`}
             >
               {v}
             </button>
@@ -44,7 +44,7 @@ export default function EditorView({ file, source, children }) {
           <code>
             {source.split("\n").map((line, i) => (
               <span key={i} className="flex">
-                <span aria-hidden="true" className="w-14 shrink-0 select-none pr-5 text-right text-[#858585]">{i + 1}</span>
+                <span aria-hidden="true" className="w-14 shrink-0 select-none pr-5 text-right text-ide-muted">{i + 1}</span>
                 <span className="whitespace-pre-wrap break-words pr-6">{line ? highlight(line) : " "}</span>
               </span>
             ))}

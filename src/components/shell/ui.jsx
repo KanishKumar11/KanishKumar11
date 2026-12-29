@@ -8,7 +8,7 @@ export function Page({ children }) {
 export function PageHeader({ title, children }) {
   return (
     <header className="mb-12 md:mb-9">
-      <h1 className="text-4xl font-bold tracking-tight text-white md:text-3xl">{title}</h1>
+      <h1 className="text-4xl font-bold tracking-tight text-ide-strong md:text-3xl">{title}</h1>
       {children && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ide-text md:text-base">{children}</p>}
     </header>
   );
@@ -18,7 +18,7 @@ export function Section({ title, action, children }) {
   return (
     <section className="mt-20 md:mt-14">
       <div className="mb-7 flex items-baseline justify-between gap-4">
-        <h2 className="text-2xl font-bold tracking-tight text-white md:text-xl">{title}</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-ide-strong md:text-xl">{title}</h2>
         {action}
       </div>
       {children}
@@ -33,8 +33,8 @@ export function ButtonLink({ href, secondary, children }) {
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`inline-flex items-center justify-center rounded px-5 py-3 text-sm font-semibold ${secondary
-        ? "border border-ide-control text-white hover:bg-ide-hover"
-        : "bg-ide-button text-white hover:bg-ide-buttonHover"}`}
+        ? "border border-ide-control text-ide-strong hover:bg-ide-hover"
+        : "bg-ide-button text-ide-onAccent hover:bg-ide-buttonHover"}`}
     >
       {children}
     </Link>
@@ -68,7 +68,7 @@ export function ProjectCard({ project, priority = false }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold text-white">
+        <h3 className="text-lg font-semibold text-ide-strong">
           <Link href={`/projects/${project.slug}`} className="outline-none after:absolute after:inset-0 group-hover:text-ide-accent">
             {project.title}
           </Link>
@@ -88,7 +88,7 @@ export function Quote({ item }) {
       <figcaption className="mt-6 flex items-center gap-3">
         <Image src={item.logo} alt="" width={40} height={40} unoptimized={item.logo.endsWith(".svg")} className="h-10 w-10 rounded bg-ide-bar object-contain p-1" />
         <span>
-          <span className="block text-sm font-semibold text-white">{item.name}</span>
+          <span className="block text-sm font-semibold text-ide-strong">{item.name}</span>
           <span className="block text-sm text-ide-muted">{item.role}</span>
         </span>
       </figcaption>
@@ -99,7 +99,7 @@ export function Quote({ item }) {
 export function CallToAction({ title, children }) {
   return (
     <section className="mt-20 rounded-lg border border-ide-line bg-ide-panel p-8 md:mt-14 md:p-6">
-      <h2 className="text-2xl font-bold tracking-tight text-white md:text-xl">{title}</h2>
+      <h2 className="text-2xl font-bold tracking-tight text-ide-strong md:text-xl">{title}</h2>
       <p className="mb-6 mt-3 max-w-xl leading-relaxed">{children}</p>
       <div className="flex flex-wrap gap-3">
         <ButtonLink href="/book-a-call">Book a call</ButtonLink>

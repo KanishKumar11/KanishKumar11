@@ -1,5 +1,5 @@
-import Image from "next/image";
 import EditorView from "@/components/shell/EditorView";
+import HeroCode from "@/components/shell/HeroCode";
 import FeaturedWork from "@/components/shell/FeaturedWork";
 import { ButtonLink, CallToAction, Page, Quote, Section, TextLink } from "@/components/shell/ui";
 import { featuredWork, process, profile, testimonials } from "@/data/site";
@@ -17,32 +17,28 @@ export const kanish = ${JSON.stringify({
   process,
 }, null, 2)};`;
 
+const STEP_COLORS = ["text-ide-coral", "text-ide-amber", "text-ide-mint", "text-ide-sky"];
+
 export default function HomePage() {
   return (
     <EditorView file="home.tsx" source={source}>
       <Page>
-        <header className="grid grid-cols-[1fr_auto] items-center gap-12 lg:gap-8 md:grid-cols-1">
+        <header className="grid grid-cols-[1.1fr_1fr] items-center gap-14 pb-4 xl:gap-10 lg:grid-cols-1 lg:gap-12">
           <div>
-            <h1 className="text-5xl font-bold leading-[1.1] tracking-tight text-white lg:text-4xl md:text-[2rem]">
-              I'm Kanish Kumar. I build SaaS, mobile and AI products.
+            <h1 className="text-[3.4rem] font-extrabold leading-[1.05] tracking-tight text-ide-strong xl:text-5xl md:text-[2.5rem]">
+              I build <span className="text-ide-mint">SaaS</span>, <span className="text-ide-amber">mobile</span> and{" "}
+              <span className="text-ide-coral">AI</span> products.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed md:mt-4 md:text-base">
-              I founded <TextLink href={profile.links.zlaark}>Zlaark</TextLink>, a product studio in Amritsar, India, and
-              lead every project from first scope to launch.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed md:mt-5 md:text-base">
+              I'm Kanish Kumar, founder of <TextLink href={profile.links.zlaark}>Zlaark</TextLink>, a product studio in
+              Amritsar, India. I lead every project from first scope to launch.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/book-a-call">Book a call</ButtonLink>
               <ButtonLink href="/projects" secondary>See my work</ButtonLink>
             </div>
           </div>
-          <Image
-            src="/KanishKumar.webp"
-            alt="Kanish Kumar"
-            width={240}
-            height={240}
-            priority
-            className="h-60 w-60 rounded-lg object-cover lg:h-44 lg:w-44 md:order-first md:h-24 md:w-24"
-          />
+          <HeroCode />
         </header>
 
         <Section title="Products I've led" action={<TextLink href="/projects">All projects</TextLink>}>
@@ -53,7 +49,8 @@ export default function HomePage() {
           <ol className="grid grid-cols-4 gap-8 lg:grid-cols-2 md:grid-cols-1 md:gap-6">
             {process.map((step, i) => (
               <li key={step.title}>
-                <h3 className="font-semibold text-white">{i + 1}. {step.title}</h3>
+                <p aria-hidden="true" className={`font-code text-4xl font-bold ${STEP_COLORS[i]}`}>{i + 1}</p>
+                <h3 className="mt-3 text-lg font-semibold text-ide-strong">{step.title}</h3>
                 <p className="mt-2 leading-relaxed">{step.text}</p>
               </li>
             ))}

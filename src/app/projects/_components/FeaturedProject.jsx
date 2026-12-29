@@ -105,7 +105,7 @@ const FeaturedProject = ({
             <Link
               href={appStoreLink}
               target="_blank"
-              className="ml-2 rounded-lg bg-blue-600 text-white p-2 px-6 text-lg font-semibold hover:bg-blue-700 sm:px-4 sm:text-base xs:ml-1 xs:px-3 xs:py-2 xs:text-sm min-h-[44px] flex items-center"
+              className="ml-2 rounded-lg bg-blue-600 text-ide-strong p-2 px-6 text-lg font-semibold hover:bg-blue-700 sm:px-4 sm:text-base xs:ml-1 xs:px-3 xs:py-2 xs:text-sm min-h-[44px] flex items-center"
             >
               <span className="xs:hidden">{isLiveApp ? "📱 Live on App Store" : "App Store"}</span>
               <span className="hidden xs:inline">📱 App Store</span>
@@ -118,7 +118,7 @@ const FeaturedProject = ({
               <Link
                 href={linkAdmin}
                 target="_blank"
-                className="ml-2 rounded-lg bg-purple-600 text-white p-2 px-4 text-sm font-semibold hover:bg-purple-700 xs:ml-1 xs:px-2 xs:py-2 xs:text-xs min-h-[44px] flex items-center"
+                className="ml-2 rounded-lg bg-purple-600 text-ide-strong p-2 px-4 text-sm font-semibold hover:bg-purple-700 xs:ml-1 xs:px-2 xs:py-2 xs:text-xs min-h-[44px] flex items-center"
               >
                 <span className="xs:hidden">Admin Dashboard</span>
                 <span className="hidden xs:inline">Admin</span>
@@ -126,7 +126,7 @@ const FeaturedProject = ({
               <Link
                 href={linkStore}
                 target="_blank"
-                className="ml-2 rounded-lg bg-green-600 text-white p-2 px-4 text-sm font-semibold hover:bg-green-700 xs:ml-1 xs:px-2 xs:py-2 xs:text-xs min-h-[44px] flex items-center"
+                className="ml-2 rounded-lg bg-green-600 text-ide-strong p-2 px-4 text-sm font-semibold hover:bg-green-700 xs:ml-1 xs:px-2 xs:py-2 xs:text-xs min-h-[44px] flex items-center"
               >
                 <span className="xs:hidden">Store Frontend</span>
                 <span className="hidden xs:inline">Store</span>

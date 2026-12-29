@@ -27,7 +27,7 @@ export default function Breadcrumb({ items }) {
                 {index > 0 && <span aria-hidden="true">/</span>}
                 {last
                   ? <span aria-current="page">{crumb.name}</span>
-                  : <Link href={crumb.href} className="hover:text-white hover:underline">{crumb.name}</Link>}
+                  : <Link href={crumb.href} className="hover:text-ide-strong hover:underline">{crumb.name}</Link>}
               </li>
             );
           })}

@@ -28,7 +28,7 @@ export default function ClientsPage() {
             {clients.map((c) => (
               <li key={c.name} className="rounded-lg border border-ide-line bg-ide-panel p-5">
                 <Image src={c.logo} alt="" width={160} height={64} className="mb-4 h-14 w-full object-contain object-left" />
-                <p className="font-semibold text-white">{c.name}</p>
+                <p className="font-semibold text-ide-strong">{c.name}</p>
                 <p className="text-sm text-ide-muted">{c.kind}</p>
               </li>
             ))}

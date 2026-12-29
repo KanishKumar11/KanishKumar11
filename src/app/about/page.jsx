@@ -29,7 +29,7 @@ export default function AboutPage() {
         <header className="flex items-start gap-8 md:flex-col md:gap-5">
           <Image src="/KanishKumar.webp" alt="Kanish Kumar" width={128} height={128} priority className="h-32 w-32 rounded-lg object-cover md:h-24 md:w-24" />
           <div>
-            <h1 className="text-4xl font-bold tracking-tight text-white md:text-3xl">About Kanish Kumar</h1>
+            <h1 className="text-4xl font-bold tracking-tight text-ide-strong md:text-3xl">About Kanish Kumar</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed md:text-base">
               Kanish Kumar is a full-stack developer in Amritsar, India, and the founder of{" "}
               <TextLink href={profile.links.zlaark}>Zlaark</TextLink>, a product studio for web, mobile and AI products.
@@ -49,7 +49,7 @@ export default function AboutPage() {
               <li key={t.period + t.company} className="grid grid-cols-[200px_1fr] gap-6 lg:grid-cols-1 lg:gap-1">
                 <p className="pt-0.5 font-code text-sm text-ide-muted">{t.period}</p>
                 <div>
-                  <h3 className="text-lg font-semibold text-white">{t.role}, {t.company}</h3>
+                  <h3 className="text-lg font-semibold text-ide-strong">{t.role}, {t.company}</h3>
                   <p className="mt-1 max-w-2xl leading-relaxed">{t.text}</p>
                 </div>
               </li>

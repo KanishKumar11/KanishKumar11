@@ -1,4 +1,5 @@
 import Shell from "@/components/shell/Shell";
+import { themeScript } from "@/components/shell/theme";
 import { enhancedProjects } from "@/lib/projects-seo";
 import "../styles/globals.css";
 import { JetBrains_Mono, Montserrat } from "next/font/google";
@@ -85,8 +86,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="keywords" content={metadata.keywords} />
         <meta name="author" content="Kanish Kumar" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,8 +131,8 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`${montserrat.variable} ${jetbrainsMono.variable} font-mont bg-ide-bg text-ide-text selection:bg-[#264f78]`}>
-        <NextTopLoader color="#3b82f6" showSpinner={false} />
+      <body className={`${montserrat.variable} ${jetbrainsMono.variable} font-mont bg-ide-bg text-ide-text`}>
+        <NextTopLoader color="#ff7d68" showSpinner={false} />
         <Shell projects={projectIndex}>{children}</Shell>
 
 

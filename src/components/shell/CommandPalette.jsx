@@ -30,7 +30,8 @@ export default function CommandPalette({ open, onClose, commands }) {
   const run = (command) => {
     if (!command) return;
     onClose();
-    if (command.href.startsWith("/")) router.push(command.href);
+    if (command.run) command.run();
+    else if (command.href.startsWith("/")) router.push(command.href);
     else window.open(command.href, "_blank", "noopener,noreferrer");
   };
 
@@ -61,19 +62,19 @@ export default function CommandPalette({ open, onClose, commands }) {
           onChange={(e) => { setQuery(e.target.value); setIndex(0); }}
           onKeyDown={onKeyDown}
           placeholder="Search pages, projects and actions"
-          className="w-full border border-ide-accent bg-ide-input px-3 py-2 text-base text-white placeholder:text-ide-muted focus:outline-none"
+          className="w-full border border-ide-accent bg-ide-input px-3 py-2 text-base text-ide-strong placeholder:text-ide-muted focus:outline-none"
         />
       </div>
       <ul ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="custom-scrollbar max-h-[50vh] overflow-y-auto pb-2">
         {results.map((c, i) => (
           <li
-            key={c.href}
+            key={c.label}
             id={`palette-${i}`}
             role="option"
             aria-selected={i === index}
             onMouseMove={() => setIndex(i)}
             onClick={() => run(c)}
-            className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-2 text-sm ${i === index ? "bg-ide-selected text-white" : ""}`}
+            className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-2 text-sm ${i === index ? "bg-ide-selected text-ide-strong" : ""}`}
           >
             <span className="truncate">{c.label}</span>
             <span className="shrink-0 font-code text-xs text-ide-muted">{c.note}</span>

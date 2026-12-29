@@ -16,6 +16,7 @@ export const profile = {
 export const featuredWork = [
   {
     name: "Velotra",
+    image: "/images/projects/velotra.webp",
     kind: "AI studio",
     year: "2026",
     summary: "AI video, image and 3D scene studio for Indian creators, paid for in credits.",
@@ -26,6 +27,7 @@ export const featuredWork = [
   },
   {
     name: "HR Book",
+    image: "/images/projects/hr-book.webp",
     kind: "HR and payroll SaaS",
     year: "2026",
     summary: "HR, attendance and Indian payroll in one multi-tenant product with web, mobile and kiosk apps.",
@@ -36,6 +38,7 @@ export const featuredWork = [
   },
   {
     name: "Firstrank",
+    image: "/images/projects/firstrank.webp",
     kind: "School platform",
     year: "2026",
     summary: "School ERP with about 70 modules and AI lesson planning built on each school's own textbooks.",
@@ -46,6 +49,7 @@ export const featuredWork = [
   },
   {
     name: "Mending Mind",
+    image: "/images/projects/mending-mind.webp",
     kind: "Mental health platform",
     year: "2025",
     summary: "Online clinic for therapy, psychiatry, group sessions and assessments, with eight role-based panels.",

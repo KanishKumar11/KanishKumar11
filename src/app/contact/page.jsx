@@ -26,11 +26,11 @@ export default function ContactPage() {
           <ContactForm />
           <div className="space-y-6">
             <div>
-              <h2 className="font-semibold text-white">Rather talk?</h2>
+              <h2 className="font-semibold text-ide-strong">Rather talk?</h2>
               <p className="mt-1"><TextLink href="/book-a-call">Book a 30-minute call</TextLink></p>
             </div>
             <div>
-              <h2 className="font-semibold text-white">Elsewhere</h2>
+              <h2 className="font-semibold text-ide-strong">Elsewhere</h2>
               <p className="mt-1"><TextLink href={profile.links.linkedin}>LinkedIn</TextLink></p>
               <p className="mt-1"><TextLink href={profile.links.github}>GitHub</TextLink></p>
             </div>

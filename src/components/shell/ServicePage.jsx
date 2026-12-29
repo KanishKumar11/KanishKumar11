@@ -21,7 +21,7 @@ export default function ServicePage({ slug }) {
           <dl className="grid grid-cols-3 gap-8 lg:grid-cols-1 lg:gap-6">
             {service.offers.map(([title, text]) => (
               <div key={title}>
-                <dt className="font-semibold text-white">{title}</dt>
+                <dt className="font-semibold text-ide-strong">{title}</dt>
                 <dd className="mt-2 leading-relaxed">{text}</dd>
               </div>
             ))}

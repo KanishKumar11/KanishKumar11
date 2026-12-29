@@ -48,12 +48,31 @@ module.exports = {
       colors: {
         dark: "#1b1b1b",
         light: "#f5f5f5",
-        // VS Code dark theme
+        // Editor themes: values are set per [data-theme] in globals.css
         ide: {
-          bg: "#1e1e1e", panel: "#252526", tab: "#2d2d2d", bar: "#333333", line: "#3c3c3c",
-          control: "#6b6b6b", input: "#313131", hover: "#2f3335", selected: "#37373d",
-          text: "#d4d4d4", muted: "#a8a8a8", accent: "#4fc1ff",
-          button: "#0e639c", buttonHover: "#1177bb", status: "#006bb3",
+          bg: "var(--ide-bg)",
+          panel: "var(--ide-panel)",
+          tab: "var(--ide-tab)",
+          bar: "var(--ide-bar)",
+          line: "var(--ide-line)",
+          control: "var(--ide-control)",
+          input: "var(--ide-input)",
+          hover: "var(--ide-hover)",
+          selected: "var(--ide-selected)",
+          text: "var(--ide-text)",
+          strong: "var(--ide-strong)",
+          muted: "var(--ide-muted)",
+          accent: "var(--ide-accent)",
+          button: "var(--ide-button)",
+          buttonHover: "var(--ide-buttonHover)",
+          status: "var(--ide-status)",
+          onAccent: "var(--ide-onAccent)",
+          coral: "var(--ide-coral)",
+          amber: "var(--ide-amber)",
+          mint: "var(--ide-mint)",
+          sky: "var(--ide-sky)",
+          pink: "var(--ide-pink)",
+          violet: "var(--ide-violet)",
         },
         primaryo: "#B63E96", // 240,86,199
         primaryDark: "#58E6D9", // 80,230,217
