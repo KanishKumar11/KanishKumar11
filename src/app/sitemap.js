@@ -1,3 +1,4 @@
+import { articles } from '@/lib/articles';
 import { getAllProjectSlugs, getAllCategories } from '@/lib/projects-seo';
 
 export default function sitemap() {
@@ -51,5 +52,10 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...categoryPages, ...projectPages];
+  const articlePages = [
+    { url: `${baseUrl}/articles`, changeFrequency: 'weekly', priority: 0.7 },
+    ...articles.map(({ slug, date }) => ({ url: `${baseUrl}/articles/${slug}`, lastModified: date, priority: 0.8 })),
+  ];
+
+  return [...staticPages, ...categoryPages, ...projectPages, ...articlePages];
 }

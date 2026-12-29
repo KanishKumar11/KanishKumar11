@@ -38,6 +38,7 @@
     "keen-slider": "^6.8.6",
     "locomotive-scroll": "^4.1.4",
     "lucide-react": "^0.299.0",
+    "marked": "^18.4.5",
     "motion": "^10.16.2",
     "next": "^16.5.3",
     "nextjs-toploader": "^1.6.4",

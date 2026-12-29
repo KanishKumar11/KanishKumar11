@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { allProjects, getProjectBySlug, getAllProjectSlugs } from '@/lib/projects-seo';
 import { generateProjectMetadata, generateProjectStructuredData, getCategoryDisplayName, getCategoryPath } from '@/lib/metadata';
 import Breadcrumb from '@/components/Breadcrumb';
+import { articles } from '@/lib/articles';
 import EditorView from '@/components/shell/EditorView';
 import { Flow } from '@/components/shell/Engineering';
 import { ButtonLink, CallToAction, Page, PageHeader, ProjectCard, Section, TextLink } from '@/components/shell/ui';
@@ -46,6 +47,7 @@ export default async function ProjectPage(props) {
   const at = allProjects.indexOf(project);
   const relatedProjects = [1, 2].map((n) => allProjects[(at + n) % allProjects.length]);
   const { hardPart } = project;
+  const article = articles.find((a) => a.product === project.title);
 
   // Generate structured data
   const structuredData = generateProjectStructuredData(project);
@@ -135,6 +137,7 @@ export default async function ProjectPage(props) {
                 <p className="text-ide-strong">{hardPart.answer}</p>
               </div>
               <Flow steps={hardPart.flow} />
+              {article && <p className="mt-5 font-medium"><TextLink href={`/articles/${article.slug}`}>{article.title}</TextLink></p>}
             </Section>
           )}
 

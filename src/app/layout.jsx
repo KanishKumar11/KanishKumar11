@@ -1,5 +1,6 @@
 import Shell from "@/components/shell/Shell";
 import { themeScript } from "@/components/shell/theme";
+import { articles } from "@/lib/articles";
 import { allProjects } from "@/lib/projects-seo";
 import "../styles/globals.css";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
@@ -20,6 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 const projectIndex = allProjects.map(({ slug, title, type, technologies }) => ({
   slug, title, type, tech: technologies,
 }));
+
+const articleIndex = articles.map(({ slug, title }) => ({ slug, title }));
 
 export const metadata = {
   metadataBase: new URL('https://kanishkumar.in'),
@@ -134,7 +137,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className={`${body.variable} ${jetbrainsMono.variable} font-mont bg-transparent text-ide-text`}>
         <NextTopLoader color="var(--ide-button)" showSpinner={false} />
-        <Shell projects={projectIndex}>{children}</Shell>
+        <Shell projects={projectIndex} articles={articleIndex}>{children}</Shell>
 
 
         {/* Google Analytics - lazyOnload keeps it off the critical path (loads during browser idle, after the page is interactive) */}

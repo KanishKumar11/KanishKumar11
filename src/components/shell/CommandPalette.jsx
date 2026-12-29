@@ -10,11 +10,14 @@ export default function CommandPalette({ open, onClose, commands }) {
   const [index, setIndex] = useState(0);
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const inName = (c) => words.every((w) => c.label.toLowerCase().includes(w));
   const results = commands
     .filter((c) => {
       const text = `${c.label} ${c.note} ${c.keywords || ""}`.toLowerCase();
       return words.every((w) => text.includes(w));
     })
+    // Matches in the name come before matches in the details
+    .sort((a, b) => inName(b) - inName(a))
     .slice(0, 12);
 
   useEffect(() => {

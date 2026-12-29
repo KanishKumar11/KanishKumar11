@@ -71,8 +71,8 @@ function Folder({ name, items, pathname, onNavigate, defaultOpen }) {
   );
 }
 
-function ExplorerPanel({ projects, pathname, onNavigate }) {
-  const toFiles = (list) => list.map((p) => ({ path: `/projects/${p.slug}`, name: `${p.slug}.md` }));
+function ExplorerPanel({ projects, articles, pathname, onNavigate }) {
+  const toFiles = (list, folder) => list.map((p) => ({ path: `/${folder}/${p.slug}`, name: `${p.slug}.md` }));
   return (
     <nav aria-label="Pages">
       <ul>
@@ -80,13 +80,14 @@ function ExplorerPanel({ projects, pathname, onNavigate }) {
           <FileLink key={f.path} file={f} active={f.path === pathname} onNavigate={onNavigate} />
         ))}
         <Folder name="services" items={serviceFiles} pathname={pathname} onNavigate={onNavigate} defaultOpen />
-        <Folder name="projects" items={toFiles(projects)} pathname={pathname} onNavigate={onNavigate} />
+        <Folder name="projects" items={toFiles(projects, "projects")} pathname={pathname} onNavigate={onNavigate} />
+        <Folder name="articles" items={toFiles(articles, "articles")} pathname={pathname} onNavigate={onNavigate} />
       </ul>
     </nav>
   );
 }
 
-function SearchPanel({ projects, query, setQuery, onNavigate }) {
+function SearchPanel({ projects, articles, query, setQuery, onNavigate }) {
   const q = query.trim().toLowerCase();
   const results = q
     ? [
@@ -94,6 +95,8 @@ function SearchPanel({ projects, query, setQuery, onNavigate }) {
           .map((f) => ({ path: f.path, title: f.label, note: f.name })),
         ...projects.filter((p) => `${p.title} ${p.type} ${p.tech.join(" ")}`.toLowerCase().includes(q))
           .map((p) => ({ path: `/projects/${p.slug}`, title: p.title, note: p.tech.join(", ") })),
+        ...articles.filter((a) => a.title.toLowerCase().includes(q))
+          .map((a) => ({ path: `/articles/${a.slug}`, title: a.title, note: "article" })),
       ]
     : [];
   return (
@@ -205,7 +208,7 @@ function LocalTime() {
   return <span>{time ? `${time} in Amritsar` : "Amritsar, India"}</span>;
 }
 
-export default function Shell({ projects, children }) {
+export default function Shell({ projects, articles, children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [panel, setPanel] = useState("explorer");
@@ -217,7 +220,8 @@ export default function Shell({ projects, children }) {
   const [navigated, setNavigated] = useState(false);
   const [query, setQuery] = useState("");
   // The prerendered 404 page doesn't know its address, so unknown paths get their tab after load
-  const known = isPage(pathname) || projects.some((p) => pathname === `/projects/${p.slug}`);
+  const known = isPage(pathname) || projects.some((p) => pathname === `/projects/${p.slug}`)
+    || articles.some((a) => pathname === `/articles/${a.slug}`);
   const [tabs, setTabs] = useState(known ? [pathname] : []);
   const scrollRef = useRef(null);
   const scrollTops = useRef({});
@@ -321,13 +325,14 @@ export default function Shell({ projects, children }) {
     ...files.map((f) => ({ label: f.label, note: f.name, href: f.path })),
     ...serviceFiles.map((f) => ({ label: f.label, note: "service", href: f.path })),
     ...projects.map((p) => ({ label: p.title, note: "project", href: `/projects/${p.slug}`, keywords: `${p.type} ${p.tech.join(" ")}` })),
+    ...articles.map((a) => ({ label: a.title, note: "article", href: `/articles/${a.slug}` })),
     { label: "Theme: Amritsar time", note: "theme", run: () => setTheme(AUTO) },
     ...THEMES.map((t) => ({ label: `Theme: ${t.name}`, note: "theme", run: () => setTheme(t.id) })),
     { label: "Open terminal", note: "Ctrl+`", run: () => setTerminalOpen(true) },
     { label: "Open GitHub", note: "link", href: profile.links.github },
     { label: "Open LinkedIn", note: "link", href: profile.links.linkedin },
     { label: "Open Zlaark", note: "link", href: profile.links.zlaark },
-  ], [projects, setTheme]);
+  ], [projects, articles, setTheme]);
 
   const active = PANELS.find((p) => p.id === panel);
 
@@ -368,7 +373,7 @@ export default function Shell({ projects, children }) {
           >
             <Search size={16} aria-hidden="true" /> Search
           </button>
-          <ExplorerPanel projects={projects} pathname={pathname} onNavigate={closeMenu} />
+          <ExplorerPanel projects={projects} articles={articles} pathname={pathname} onNavigate={closeMenu} />
           <h2 className="px-4 pb-3 pt-6 text-sm font-semibold text-ide-strong">Theme</h2>
           <div className="pb-8"><ThemesPanel theme={theme} onTheme={setTheme} /></div>
         </div>
@@ -399,8 +404,8 @@ export default function Shell({ projects, children }) {
           {panelOpen && (
             <div className="island custom-scrollbar w-60 overflow-y-auto pb-6">
               <h2 className="px-4 py-3 text-xs font-medium text-ide-muted">{active.label}</h2>
-              {panel === "explorer" && <ExplorerPanel projects={projects} pathname={pathname} />}
-              {panel === "search" && <SearchPanel projects={projects} query={query} setQuery={setQuery} />}
+              {panel === "explorer" && <ExplorerPanel projects={projects} articles={articles} pathname={pathname} />}
+              {panel === "search" && <SearchPanel projects={projects} articles={articles} query={query} setQuery={setQuery} />}
               {panel === "history" && <HistoryPanel />}
               {panel === "themes" && <ThemesPanel theme={theme} onTheme={setTheme} />}
               {panel === "stack" && <StackPanel projects={projects} onPick={(name) => { setQuery(name); setPanel("search"); }} />}

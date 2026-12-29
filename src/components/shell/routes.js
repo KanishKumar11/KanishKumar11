@@ -3,6 +3,7 @@ export const files = [
   { path: "/", name: "home.tsx", label: "Home" },
   { path: "/about", name: "about.md", label: "About Kanish" },
   { path: "/projects", name: "projects.tsx", label: "All projects" },
+  { path: "/articles", name: "articles.md", label: "Articles" },
   { path: "/clients", name: "clients.json", label: "Clients and testimonials" },
   { path: "/contact", name: "contact.ts", label: "Contact" },
   { path: "/book-a-call", name: "book-a-call.ts", label: "Book a call" },
