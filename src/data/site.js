@@ -149,14 +149,30 @@ export const clients = [
 ];
 
 export const timeline = [
-  { period: "2024 - Present", role: "Founder and lead engineer", company: "Zlaark", text: "Started a product studio for web, mobile and AI products. I lead every project, from the first call to launch." },
-  { period: "July 2024 - Jan 2025", role: "Junior Full Stack Developer", company: "Sow Tech", text: "Built complex web applications, with a focus on performance and state management." },
-  { period: "Jan 2024 - July 2024", role: "Full Stack Web Developer Intern", company: "Sow Tech", text: "Built full-stack applications with React, Next.js, Tailwind CSS, MongoDB and Zustand." },
-  { period: "May 2023 - June 2023", role: "Front-end Web Developer Intern", company: "SuperBeta", text: "Turned wireframes into responsive interfaces and improved site performance." },
-  { period: "Feb 2022 - Oct 2022", role: "WordPress Developer", company: "Glaark", text: "Built complete WordPress websites and improved their SEO." },
+  { period: "2024 - Present", role: "Founder and lead engineer", company: "Zlaark", text: "A product studio for web, mobile and AI products. I lead the engineering on every project." },
+  { period: "2024 - Jan 2025", role: "Full-stack developer", company: "Sow Tech", text: "Joined as an intern and stayed on as a junior developer, building React and Next.js applications." },
+  { period: "2023", role: "Front-end intern", company: "SuperBeta", text: "Turned wireframes into responsive interfaces." },
+  { period: "2022", role: "WordPress developer", company: "Glaark", text: "Built complete client websites." },
 ];
 
 export const stack = [
   "TypeScript", "JavaScript", "React", "Next.js", "React Native", "Expo", "Node.js",
   "NestJS", "PostgreSQL", "MongoDB", "MySQL", "Redis", "Tailwind CSS", "Python", "WordPress",
+];
+
+// How I build, with a product where each habit shows
+export const principles = [
+  ["Assume everything happens twice", "Webhooks repeat, workers retry and people double-click. On Mending Mind a payment can be confirmed three different ways and still books one session."],
+  ["Let the server decide", "Prices, permissions and plan limits are checked where they can't be edited. On Firstrank the server won't even start if its permission rules are missing."],
+  ["Collect less, expose less", "Firstrank pseudonymises student details before any AI call. Smishing Analyzer checks messages on your phone, and sends one out only if you ask for an AI second opinion."],
+  ["Keep what already works", "Kelasa Hub still imports and exports the team's old spreadsheet. Dhawada got a new storefront without leaving WooCommerce."],
+];
+
+export const toolbox = [
+  ["Web", "TypeScript, React, Next.js, Tailwind CSS, Three.js"],
+  ["Backend", "Node.js, NestJS, Hono, Express, Socket.IO, BullMQ"],
+  ["Data", "PostgreSQL, pgvector, MongoDB, Redis, Drizzle"],
+  ["Mobile", "React Native, Expo"],
+  ["AI", "Retrieval over your own documents, real-time voice, provider failover, cost control"],
+  ["Running it", "Docker, Coolify, Hetzner, AWS, Cloudflare"],
 ];

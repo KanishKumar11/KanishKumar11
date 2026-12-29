@@ -67,7 +67,7 @@ export function generatePageMetadata({ title, description, path }) {
 
 // Generate metadata for project pages
 export function generateProjectMetadata(project) {
-  const title = `${project.title} - ${getCategoryDisplayName(project.category)} Portfolio`;
+  const title = `${project.title}: ${project.type}`;
   const description = project.summary.length > 160 
     ? project.summary.substring(0, 157) + "..."
     : project.summary;

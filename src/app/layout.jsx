@@ -17,8 +17,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 // Small index for search, the explorer and the stack panel
-const projectIndex = enhancedProjects.map(({ slug, title, type, technologies }) => ({
-  slug, title, type, tech: technologies,
+const projectIndex = enhancedProjects.map(({ slug, title, type, technologies, earlier = false }) => ({
+  slug, title, type, earlier, tech: technologies,
 }));
 
 export const metadata = {
