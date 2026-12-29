@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "packages": { "node": "24.24.0" },
+  "steps": {
+    "os-patch": {
+      "inputs": [{ "image": "ghcr.io/railwayapp/railpack-runtime:mise-2026.12.19" }],
+      "commands": ["apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*"],
+      "deployOutputs": []
+    }
+  },
+  "deploy": {
+    "base": { "step": "os-patch" }
+  }
+}
